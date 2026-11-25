@@ -67,7 +67,7 @@
 <div class="paper"></div>
 <script>
   // To add a city: its name and [longitude, latitude] (from Wikipedia or any map; note the order).
-  // 50 historic cities of the Muslim world, west to east. A curated list, not a ranking.
+  // Historic cities of the Muslim world, by region, roughly west to east. A curated list, not a ranking.
   const CITIES = [
     // al-Andalus and the Maghrib
     ["Cordoba", [-4.7794, 37.8882]],
@@ -78,42 +78,84 @@
     ["Marrakesh", [-7.9811, 31.6295]],
     ["Kairouan", [10.0963, 35.6781]],
     ["Tunis", [10.1815, 36.8065]],
+    ["Zaragoza", [-0.8891, 41.6488]],
+    ["Palermo", [13.3615, 38.1157]],
+    ["Tlemcen", [-1.3167, 34.8828]],
+    ["Meknes", [-5.5473, 33.8935]],
+    ["Sijilmasa", [-4.2667, 31.2833]],
+    ["Algiers", [3.0588, 36.7538]],
+    ["Bejaia", [5.0567, 36.7509]],
+    ["Mahdia", [11.0622, 35.5047]],
+    ["Tripoli", [13.1913, 32.8872]],
     // West Africa
     ["Chinguetti", [-12.364, 20.4634]],
     ["Timbuktu", [-3.0026, 16.7666]],
     ["Djenné", [-4.5532, 13.9061]],
     ["Kano", [8.592, 12.0022]],
+    ["Gao", [-0.05, 16.2667]],
+    ["Agadez", [7.9911, 16.9733]],
+    ["Sokoto", [5.2476, 13.0059]],
     // Egypt and East Africa
     ["Cairo", [31.2357, 30.0444]],
     ["Alexandria", [29.9187, 31.2001]],
     ["Harar", [42.1227, 9.3126]],
     ["Zanzibar", [39.199, -6.1659]],
+    ["Suakin", [37.3389, 19.1059]],
+    ["Sennar", [33.6333, 13.55]],
+    ["Zeila", [43.4733, 11.3536]],
+    ["Mogadishu", [45.3182, 2.0469]],
+    ["Lamu", [40.902, -2.2717]],
+    ["Mombasa", [39.6682, -4.0435]],
+    ["Kilwa", [39.5126, -8.9573]],
     // Arabia
     ["Makkah", [39.8262, 21.4225]],
     ["Madinah", [39.6111, 24.4672]],
     ["Sanaa", [44.191, 15.3694]],
+    ["Jeddah", [39.1925, 21.4858]],
+    ["Taif", [40.4158, 21.2703]],
+    ["Zabid", [43.315, 14.1951]],
+    ["Aden", [45.0187, 12.7855]],
+    ["Tarim", [49.0006, 16.0566]],
+    ["Muscat", [58.3829, 23.588]],
     // the Levant
     ["Jerusalem", [35.2354, 31.778]],
     ["Damascus", [36.2765, 33.5138]],
     ["Aleppo", [37.1343, 36.2021]],
+    ["Hebron", [35.0998, 31.5326]],
+    ["Acre", [35.082, 32.9281]],
+    ["Harran", [39.0317, 36.865]],
+    ["Raqqa", [39.0079, 35.9594]],
     // Iraq
     ["Baghdad", [44.3661, 33.3152]],
     ["Kufa", [44.4033, 32.0347]],
     ["Karbala", [44.0249, 32.616]],
     ["Basra", [47.7804, 30.5085]],
     ["Samarra", [43.8857, 34.1959]],
+    ["Najaf", [44.3148, 31.996]],
+    ["Mosul", [43.1577, 36.3489]],
     // Anatolia, the Balkans and the Volga
     ["Istanbul", [28.9784, 41.0082]],
     ["Bursa", [29.061, 40.1885]],
     ["Konya", [32.4932, 37.8746]],
     ["Sarajevo", [18.4131, 43.8563]],
     ["Kazan", [49.1088, 55.7963]],
+    ["Edirne", [26.5557, 41.6771]],
+    ["Derbent", [48.2895, 42.0578]],
+    ["Bolghar", [49.0533, 54.9786]],
     // Persia
     ["Isfahan", [51.668, 32.6546]],
     ["Shiraz", [52.5837, 29.5918]],
     ["Tabriz", [46.2919, 38.08]],
     ["Nishapur", [58.7958, 36.2133]],
     ["Mashhad", [59.6168, 36.2605]],
+    ["Rayy", [51.4344, 35.5925]],
+    ["Qom", [50.8759, 34.6399]],
+    ["Hamadan", [48.5148, 34.7983]],
+    ["Qazvin", [50.0041, 36.2688]],
+    ["Sultaniyya", [48.7959, 36.4339]],
+    ["Ardabil", [48.2933, 38.2498]],
+    ["Yazd", [54.3569, 31.8974]],
+    ["Tus", [59.5122, 36.4806]],
     // Khurasan and Central Asia
     ["Merv", [62.1923, 37.6623]],
     ["Herat", [62.204, 34.3529]],
@@ -122,14 +164,40 @@
     ["Bukhara", [64.4286, 39.7747]],
     ["Samarkand", [66.9597, 39.6542]],
     ["Kashgar", [75.9898, 39.4704]],
+    ["Khiva", [60.3639, 41.3775]],
+    ["Konye-Urgench", [59.1543, 42.3242]],
+    ["Termez", [67.2783, 37.2242]],
+    ["Tashkent", [69.2401, 41.2995]],
+    ["Turkestan", [68.2517, 43.2973]],
+    ["Kabul", [69.2075, 34.5553]],
     // South Asia
     ["Lahore", [74.3436, 31.5497]],
     ["Delhi", [77.241, 28.6562]],
     ["Agra", [78.0081, 27.1767]],
+    ["Thatta", [67.9234, 24.7461]],
+    ["Multan", [71.5249, 30.1575]],
+    ["Srinagar", [74.7973, 34.0837]],
+    ["Ajmer", [74.6399, 26.4499]],
+    ["Fatehpur Sikri", [77.6679, 27.0945]],
+    ["Gaur", [88.1333, 24.8667]],
+    ["Dhaka", [90.4125, 23.8103]],
+    ["Bijapur", [75.71, 16.8302]],
+    ["Hyderabad", [78.4867, 17.385]],
+    ["Calicut", [75.7804, 11.2588]],
     // Southeast Asia
     ["Banda Aceh", [95.3238, 5.5483]],
     ["Malacca", [102.2501, 2.1896]],
     ["Demak", [110.6396, -6.8909]],
+    ["Samudera Pasai", [97.2, 5.13]],
+    ["Pattani", [101.2501, 6.8697]],
+    ["Banten", [106.1537, -6.0367]],
+    ["Brunei", [114.9398, 4.9031]],
+    ["Jolo", [121.002, 6.0535]],
+    ["Makassar", [119.4327, -5.1477]],
+    ["Ternate", [127.3846, 0.7893]],
+    // China
+    ["Xi'an", [108.9398, 34.3416]],
+    ["Quanzhou", [118.6757, 24.8741]],
   ];
 
   // Colours taken from the Stitch painting: ochre land, paler sand in the deserts, soft cerulean seas.
@@ -210,9 +278,10 @@
         l: { x1: d.x1 - 2 - w, y1: d.cy - h / 2, x2: d.x1 - 2, y2: d.cy + h / 2 },
         t: { x1: d.cx - w / 2, y1: d.y1 - h, x2: d.cx + w / 2, y2: d.y1 },
       };
+      const major = i < FIRST.length;            // a major city's name may cover a lesser city's dot
       const onScreen = d.cx > view.left && d.cx < view.right && d.cy > view.top && d.cy < view.bottom;
       const pick = onScreen && Object.keys(spots).find((k) =>
-        !dots.some((o, j) => j !== i && overlaps(spots[k], o)) && !placed.some((o) => overlaps(spots[k], o)));
+        !dots.some((o, j) => j !== i && (j < i || !major) && overlaps(spots[k], o)) && !placed.some((o) => overlaps(spots[k], o)));
       p.el.classList.toggle("named", !!pick);
       if (pick) {
         p.el.classList.remove("b", "r", "l", "t");
