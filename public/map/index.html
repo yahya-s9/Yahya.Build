@@ -33,7 +33,7 @@
       radial-gradient(ellipse at center, transparent 55%, rgba(90, 60, 25, .45) 100%);
   }
 
-  /* City pins: an ink dot with a name in an engraved-looking serif. Names that would overlap a more important one are hidden until you zoom in (or hover). */
+  /* City pins: an ink dot with a name in an engraved-looking serif. The name shows only on hover. */
   .city { width: 11px; height: 11px; cursor: default; }  /* MapLibre positions it absolutely, which the name is placed against */
   .city .dot {
     position: absolute; inset: 0; box-sizing: border-box; border-radius: 50%; background: #7a2418;
@@ -44,12 +44,8 @@
     text-shadow: 0 0 3px var(--paper), 0 0 3px var(--paper), 0 0 6px var(--paper);
     opacity: 0; transition: opacity .2s ease; pointer-events: none;
   }
-  /* where the name sits around its dot: below, right, left or above (chosen in the script) */
-  .city.b .name { top: calc(100% + 2px); left: 50%; transform: translateX(-50%); }
-  .city.r .name { left: calc(100% + 4px); top: 50%; transform: translateY(-50%); }
-  .city.l .name { right: calc(100% + 4px); top: 50%; transform: translateY(-50%); }
-  .city.t .name { bottom: calc(100% + 2px); left: 50%; transform: translateX(-50%); }
-  .city.named .name, .city:hover .name { opacity: 1; }
+  .city .name { top: calc(100% + 3px); left: 50%; transform: translateX(-50%); }
+  .city:hover .name { opacity: 1; }
   .city:hover { z-index: 1; }
 
   .back {
@@ -245,56 +241,14 @@
   map.dragRotate.disable();
   map.touchZoomRotate.disableRotation();
 
-  // When names would overlap, these keep theirs first; the rest follow in list order.
-  const FIRST = ["Makkah", "Madinah", "Jerusalem", "Cairo", "Baghdad", "Damascus", "Istanbul", "Cordoba",
-                 "Isfahan", "Samarkand", "Delhi", "Fez", "Kairouan", "Timbuktu"];
-  const rank = (name) => (FIRST.includes(name) ? FIRST.indexOf(name) : FIRST.length + CITIES.findIndex((c) => c[0] === name));
-
-  const pins = CITIES.map(([name, lngLat]) => {
+  for (const [name, lngLat] of CITIES) {
     const el = document.createElement("div");
-    el.className = "city b";
+    el.className = "city";
     el.innerHTML = `<span class="dot"></span><span class="name"></span>`;
     el.querySelector(".name").textContent = name;
-    el.title = name;
+    el.setAttribute("aria-label", name);
     new maplibregl.Marker({ element: el, anchor: "center" }).setLngLat(lngLat).addTo(map);  // the dot's centre is the city
-    return { name, el, label: el.querySelector(".name") };
-  }).sort((a, b) => rank(a.name) - rank(b.name));
-
-  // Each name tries below, right, left, then above its dot, and takes the first spot that covers no dot and
-  // no name already placed. Important cities go first, so they keep their names; the rest wait for more zoom.
-  const overlaps = (a, b) => a.x1 < b.x2 && b.x1 < a.x2 && a.y1 < b.y2 && b.y1 < a.y2;
-  function placeNames() {
-    const view = map.getContainer().getBoundingClientRect();
-    const dots = pins.map((p) => {
-      const r = p.el.getBoundingClientRect();
-      return { x1: r.left - 2, y1: r.top - 2, x2: r.right + 2, y2: r.bottom + 2, cx: (r.left + r.right) / 2, cy: (r.top + r.bottom) / 2 };
-    });
-    const placed = [];
-    pins.forEach((p, i) => {
-      const d = dots[i], w = p.w ??= p.label.offsetWidth, h = p.h ??= p.label.offsetHeight;
-      const spots = {
-        b: { x1: d.cx - w / 2, y1: d.y2, x2: d.cx + w / 2, y2: d.y2 + h },
-        r: { x1: d.x2 + 2, y1: d.cy - h / 2, x2: d.x2 + 2 + w, y2: d.cy + h / 2 },
-        l: { x1: d.x1 - 2 - w, y1: d.cy - h / 2, x2: d.x1 - 2, y2: d.cy + h / 2 },
-        t: { x1: d.cx - w / 2, y1: d.y1 - h, x2: d.cx + w / 2, y2: d.y1 },
-      };
-      const major = i < FIRST.length;            // a major city's name may cover a lesser city's dot
-      const onScreen = d.cx > view.left && d.cx < view.right && d.cy > view.top && d.cy < view.bottom;
-      const pick = onScreen && Object.keys(spots).find((k) =>
-        !dots.some((o, j) => j !== i && (j < i || !major) && overlaps(spots[k], o)) && !placed.some((o) => overlaps(spots[k], o)));
-      p.el.classList.toggle("named", !!pick);
-      if (pick) {
-        p.el.classList.remove("b", "r", "l", "t");
-        p.el.classList.add(pick);
-        placed.push(spots[pick]);
-      }
-    });
   }
-  let queued = false;
-  const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; placeNames(); }); } };
-  map.on("move", schedule);
-  map.on("load", placeNames);
-  document.fonts.ready.then(() => { pins.forEach((p) => { p.w = p.h = undefined; }); placeNames(); });  // measure names in the map font
 </script>
 </body>
 </html>
