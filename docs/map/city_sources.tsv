@@ -1,0 +1,810 @@
+# Source of each /map city coordinate (checked 2026-11-25). Wikipedia = the article's primary coordinate (en.wikipedia.org);
+# Wikidata = property P625; OSM Nominatim = OpenStreetMap place search result.
+name	lon	lat	source
+Abha	42.5053	18.2169	Wikipedia: Abha
+Abu Hamad	33.3378	19.5433	Wikipedia: Abu Hamad
+Abéché	20.8347	13.8331	Wikipedia: Abéché
+Acre	35.0817	32.9278	Wikipedia: Acre, Israel
+Ad-Damir	33.96	17.59	Wikipedia: Ad-Damir
+Adana	35.3213	37	Wikipedia: Adana
+Aden	45.0333	12.8	Wikipedia: Aden
+Adrar (Touat)	-0.2833	27.8667	Wikipedia: Adrar, Algeria
+Afgooye	45.1169	2.1413	Wikipedia: Afgooye
+Afyon	30.5386	38.7578	Wikipedia: Afyonkarahisar
+Agadez	7.9908	16.9722	Wikipedia: Agadez
+Agaro	36.5858	7.8558	Wikipedia: Agaro
+Aghmat	-7.8011	31.4225	Wikipedia: Aghmat
+Agordat	37.8833	15.55	Wikipedia: Agordat
+Agra	78.02	27.18	Wikipedia: Agra
+Ahlat	42.4944	38.7528	Wikipedia: Ahlat
+Ahmadnagar	74.73	19.08	Wikipedia: Ahmednagar
+Ahmedabad	72.5714	23.0225	Wikipedia: Ahmedabad
+Ahvaz	48.6783	31.3047	Wikipedia: Ahvaz
+Ajdabiya	20.2253	30.7556	Wikipedia: Ajdabiya
+Ajlun	35.7517	32.3325	Wikipedia: Ajloun
+Ajmer	74.6399	26.4499	Wikipedia: Ajmer
+Akhaltsikhe	42.9861	41.6389	Wikipedia: Akhaltsikhe
+Akhty	47.74	41.4647	Wikipedia: Akhty, Republic of Dagestan
+Aksu	80.2904	41.185	Wikipedia: Aksu City
+Aksum	38.7278	14.1208	Wikipedia: Axum
+Akusha	47.3436	42.2756	Wikipedia: Akusha
+Al-Kharj	47.305	24.1483	Wikidata Q2162128
+Al-Qadarif	35.3833	14.0333	Wikipedia: El-Gadarif
+Al-Shihr	49.6069	14.7608	Wikipedia: Al-Shihr
+Al-Ula	37.9236	26.6089	Wikipedia: Al-Ula
+Alanya	32	36.55	Wikipedia: Alanya
+Aleppo	37.16	36.2	Wikipedia: Aleppo
+Alexandria	29.8925	31.1975	Wikipedia: Alexandria
+Algeciras	-5.4539	36.1275	Wikipedia: Algeciras
+Algiers	3.0872	36.7325	Wikipedia: Algiers
+Allahabad	81.8464	25.4358	Wikipedia: Prayagraj
+Almería	-2.4639	36.8417	Wikipedia: Almería
+Alor Setar (Kedah)	100.3694	6.1183	Wikipedia: Alor Setar
+Alula	50.75	11.9667	Wikipedia: Alula, Somalia
+Amadiya	43.4872	37.0925	Wikipedia: Amedi
+Amasya	35.8331	40.65	Wikipedia: Amasya
+Ambon	128.1783	-3.6967	Wikipedia: Ambon, Maluku
+Amman	35.9328	31.9497	Wikipedia: Amman
+Amol	52.3467	36.4703	Wikipedia: Amol
+Amul (Chardzhou)	63.5667	39.0833	Wikipedia: Türkmenabat
+Ana	41.9875	34.3722	Wikipedia: Anah
+Anapa	37.3167	44.8944	Wikipedia: Anapa
+Andijan	72.3339	40.7833	Wikipedia: Andijan
+Andkhoy	65.1167	36.95	Wikipedia: Andkhoy (city)
+Angoche	39.9167	-16.2333	Wikipedia: Angoche
+Ani	43.5728	40.5075	Wikipedia: Ani
+Ankara	32.8547	39.9289	Wikipedia: Ankara
+Ankober	39.7362	9.6077	Wikipedia: Ankober
+Antalya	30.7033	36.8869	Wikipedia: Antalya
+Antioch	36.1817	36.2047	Wikipedia: Antioch
+Arcot	79.3238	12.9047	Wikipedia: Arcot, Tamil Nadu
+Ardabil	48.2975	38.2517	Wikipedia: Ardabil
+Artux	76.1684	39.7162	Wikipedia: Artush
+Asaita (Aussa)	41.4333	11.5667	Wikipedia: Asaita
+Astrakhan	48.035	46.35	Wikipedia: Astrakhan
+Aswan	32.8997	24.0889	Wikipedia: Aswan
+Asyut	31.1667	27.1833	Wikipedia: Asyut
+Aurangabad	75.32	19.88	Wikipedia: Aurangabad
+Awdaghust	-10.4167	17.4167	Wikipedia: Aoudaghost
+Awjila	21.2869	29.1081	Wikipedia: Awjila
+Aydhab	36.4903	22.3308	Wikipedia: ʿAydhab
+Ayutthaya	100.5606	14.3478	Wikipedia: Phra Nakhon Si Ayutthaya (city)
+Baalbek	36.2073	34.0063	Wikipedia: Baalbek
+Babadag	28.7419	44.8981	Wikipedia: Babadag
+Badajoz	-6.9753	38.8803	Wikipedia: Badajoz
+Badaun	79.12	28.05	Wikipedia: Budaun
+Badr	38.7906	23.78	Wikipedia: Badr, Saudi Arabia
+Bagamoyo	38.9028	-6.4444	Wikipedia: Bagamoyo
+Baghdad	44.3661	33.3153	Wikipedia: Baghdad
+Bahawalpur	71.6836	29.3956	Wikipedia: Bahawalpur
+Bahla	57.298	22.968	Wikipedia: Bahla
+Baidoa	43.65	3.1167	Wikipedia: Baidoa
+Bakhchysarai	33.8608	44.7528	Wikipedia: Bakhchysarai
+Baku	49.8325	40.3756	Wikipedia: Baku
+Balasagun	75.2486	42.7469	Wikipedia: Balasagun
+Balkh	66.8981	36.7581	Wikipedia: Balkh
+Bam	58.3436	29.0994	Wikipedia: Bam, Iran
+Bamiyan	67.8333	34.825	Wikipedia: Bamyan
+Banda Aceh	95.3175	5.55	Wikipedia: Banda Aceh
+Banda Neira	129.9025	-4.5175	Wikipedia: Banda Neira
+Bandar Abbas	56.2878	27.1961	Wikipedia: Bandar Abbas
+Bangkalan	112.7519	-7.0253	Wikipedia: Bangkalan
+Banja Luka	17.1925	44.7725	Wikipedia: Banja Luka
+Banjarmasin	114.5925	-3.32	Wikipedia: Banjarmasin
+Banten	106.1608	-6.0425	Wikipedia: Old Banten
+Baoshan (Yongchang)	99.161	25.112	Wikipedia: Baoshan, Yunnan
+Bara	30.3669	13.6942	Wikipedia: Bara, Sudan
+Barawa	44.0303	1.1133	Wikipedia: Barawa
+Barda	47.1267	40.3744	Wikipedia: Barda, Azerbaijan
+Bari	16.8667	41.1253	Wikipedia: Bari
+Barus	98.4	2	Wikipedia: Barus
+Basra	47.81	30.515	Wikipedia: Basra
+Bastam	55	36.4847	Wikipedia: Bastam
+Batumi	41.6417	41.6458	Wikipedia: Batumi
+Baubau (Buton)	122.6058	-5.4622	Wikipedia: Baubau
+Bauchi	9.8125	10.3067	Wikipedia: Bauchi State
+Beijing	116.3975	39.9067	Wikipedia: Beijing
+Beirut	35.5058	33.8981	Wikipedia: Beirut
+Bejaia	5.0642	36.7511	Wikipedia: Béjaïa
+Belgrade	20.4569	44.8178	Wikipedia: Belgrade
+Benghazi	20.0667	32.1167	Wikipedia: Benghazi
+Bengkulu	102.2592	-3.7956	Wikipedia: Bengkulu (city)
+Berat	19.9583	40.7022	Wikipedia: Berat
+Berber	33.9933	18.0306	Wikipedia: Berber, Sudan
+Berbera	45.0164	10.4356	Wikipedia: Berbera
+Beruwala	79.9833	6.4667	Wikipedia: Beruwala
+Beyşehir	31.7261	37.6764	Wikipedia: Beyşehir
+Bhatkal	74.567	13.967	Wikipedia: Bhatkal
+Bhopal	77.4125	23.2589	Wikipedia: Bhopal
+Bida	6.0167	9.0833	Wikipedia: Bida
+Bidar	77.52	17.912	Wikipedia: Bidar
+Bihar Sharif	85.518	25.197	Wikipedia: Bihar Sharif
+Bijapur	75.71	16.83	Wikipedia: Bijapur
+Bilma	12.9167	18.6833	Wikipedia: Bilma
+Bilär	50.3977	54.9853	Wikipedia: Bilär
+Bima	118.7267	-8.46	Wikipedia: Bima
+Birjand	59.2161	32.8781	Wikipedia: Birjand
+Birnin Kebbi	4.2003	12.4536	Wikipedia: Birnin Kebbi
+Biskra	5.7333	34.85	Wikipedia: Biskra
+Bitlis	42.1083	38.4	Wikipedia: Bitlis
+Bitola	21.3347	41.0319	Wikipedia: Bitola
+Bobo-Dioulasso	-4.2833	11.1833	Wikipedia: Bobo-Dioulasso
+Bolghar	49.0564	54.9789	Wikipedia: Bolghar
+Bosaso	49.1819	11.2886	Wikipedia: Bosaso
+Bosra	36.4806	32.5183	Wikipedia: Bosra
+Botlikh	46.2185	42.6645	OSM Nominatim: Botlikh, Ботлихский сельсовет, Botlikhsky District, Dagestan, North Caucasian Federal Dist
+Brunei	114.9422	4.8903	Wikipedia: Bandar Seri Begawan
+Buayan (Datu Piang)	124.5042	7.0256	Wikipedia: Datu Piang, Maguindanao del Sur
+Buda	19.05	47.4667	Wikipedia: Buda
+Bukhara	64.4231	39.7667	Wikipedia: Bukhara
+Bukittinggi	100.3692	-0.3056	Wikipedia: Bukittinggi
+Bulhar	44.42	10.3839	Wikipedia: Bulhar
+Bulungan (Tanjung Selor)	117.3833	2.85	Wikipedia: Tanjung Selor
+Burao	45.5345	9.5279	Wikipedia: Burao
+Buraydah	43.9667	26.3333	Wikipedia: Buraydah, Saudi Arabia
+Burhanpur	76.2289	21.3114	Wikipedia: Burhanpur
+Bursa	29.0622	40.1972	Wikipedia: Bursa
+Bushehr	50.8514	28.9264	Wikipedia: Bushehr
+Bust (Lashkar Gah)	64.3601	31.5831	OSM Nominatim: Lashkar Gah, Lashkargah District, Helmand Province, 3901, Afghanistan
+Cairo	31.2358	30.0444	Wikipedia: Cairo
+Calicut	75.7839	11.2489	Wikipedia: Kozhikode
+Candia (Heraklion)	25.1344	35.3403	Wikipedia: Heraklion
+Cangzhou	116.8387	38.3047	Wikipedia: Cangzhou
+Ceuta	-5.3156	35.8883	Wikipedia: Ceuta
+Chake Chake (Pemba)	39.7667	-5.2458	Wikipedia: Chake-Chake
+Champaner	73.5371	22.4859	Wikipedia: Champaner
+Chanderi	78.13	24.72	Wikipedia: Chanderi
+Chefchaouen	-5.2697	35.1714	Wikipedia: Chefchaouen
+Chengdu	104.0633	30.66	Wikipedia: Chengdu
+Chinguetti	-12.35	20.45	Wikipedia: Chinguetti
+Chisht	63.7397	34.3375	OSM Nominatim: Chishti Sharif, Herat Province, Afghanistan
+Chittagong	91.8325	22.335	Wikipedia: Chittagong
+Châu Đốc	105.1333	10.7	Wikipedia: Châu Đốc
+Cirebon	108.5574	-6.7071	Wikipedia: Cirebon
+Cizre (Jazirat ibn Umar)	42.187	37.332	Wikipedia: Cizre
+Coki	-15.9833	15.5	Wikipedia: Koki, Senegal
+Constantine	6.6	36.35	Wikipedia: Constantine, Algeria
+Cordoba	-4.78	37.89	Wikipedia: Córdoba, Spain
+Cotabato	124.25	7.22	Wikipedia: Cotabato City
+Ctesiphon (al-Mada'in)	44.5806	33.0936	Wikipedia: Ctesiphon
+Dahlak Kebir	40.0891	15.7225	Wikipedia: Dahlak Kebir
+Daik (Lingga)	104.6092	-0.2156	OSM Nominatim: Daik, Lingga, Riau Islands, 29872, Indonesia
+Dali	100.1554	25.7026	Wikipedia: Dali Town, Yunnan
+Damascus	36.3094	33.5131	Wikipedia: Damascus
+Damghan	54.3408	36.1642	Wikipedia: Damghan
+Damietta	31.8214	31.4167	Wikipedia: Damietta
+Dar es Salaam	39.2803	-6.8161	Wikipedia: Dar es Salaam
+Datong	113.367	40.097	Wikipedia: Datong
+Daulatabad	75.2132	19.9427	Wikipedia: Daulatabad Fort
+Daura	8.3178	13.0364	Wikipedia: Daura
+Debal (Banbhore)	67.5213	24.7514	Wikipedia: Banbhore
+Deir ez-Zor	40.15	35.3333	OSM Nominatim: Deir ez-Zor, Deir ez-Zor Subdistrict, Deir ez-Zor District, Deir ez-Zor Governorate, Syria
+Delhi	77.23	28.61	Wikipedia: Delhi
+Demak	110.6373	-6.8947	Wikipedia: Demak Great Mosque
+Denia	0.1061	38.8408	OSM Nominatim: Dénia, la Marina Alta, Alacant / Alicante, Valencian Community, Spain
+Deoband	77.677	29.692	Wikipedia: Deoband
+Derbent	48.2889	42.0578	Wikipedia: Derbent
+Derna	22.6361	32.7636	Wikipedia: Derna, Libya
+Dessie	39.6333	11.1333	Wikipedia: Dessie
+Dezful	48.4144	32.3786	Wikipedia: Dezful
+Dhaka	90.3889	23.7644	Wikipedia: Dhaka
+Dinguiraye	-10.7167	11.3	Wikipedia: Dinguiraye
+Dire Dawa	41.8667	9.6	Wikipedia: Dire Dawa
+Diriyah	46.5756	24.7333	Wikipedia: Diriyah
+Divriği	38.1167	39.3667	Wikipedia: Divriği
+Diyarbakır (Amid)	40.24	37.91	Wikipedia: Diyarbakır
+Djenné	-4.555	13.9056	Wikipedia: Djenné
+Djerba	10.8833	33.8	Wikipedia: Djerba
+Djibouti	43.1481	11.5944	Wikipedia: Djibouti City
+Domoni	44.5303	-12.2586	Wikipedia: Domoni
+Dongola	30.4749	19.1698	Wikipedia: Dongola
+Dumat al-Jandal	39.8683	29.8114	Wikipedia: Dumat al-Jandal
+Dunhuang	94.6639	40.1411	Wikipedia: Dunhuang
+Dvin	44.5783	40.0044	Wikipedia: Dvin (ancient city)
+Dzaoudzi	45.2806	-12.79	Wikipedia: Dzaoudzi
+Ed Dueim	32.3167	14	Wikipedia: Ed Dueim
+Edirne	26.5556	41.6769	Wikipedia: Edirne
+Eger	20.3747	47.899	Wikipedia: Eger
+El Fasher	25.35	13.6306	Wikipedia: El Fasher
+El Geneina	22.4347	13.4339	Wikipedia: Geneina
+El Obeid	30.2167	13.1833	Wikipedia: El Obeid
+Elbasan	20.0806	41.1111	Wikipedia: Elbasan
+Endirey	46.6553	43.1806	Wikipedia: Endirey
+Erbil	44.0092	36.1912	Wikipedia: Erbil
+Erzurum	41.2769	39.9086	Wikipedia: Erzurum
+Essaouira	-9.7697	31.5131	Wikipedia: Essaouira
+Eyl	49.85	7.9667	Wikipedia: Eyl
+Faizabad (Badakhshan)	70.5797	37.1175	Wikipedia: Fayzabad, Badakhshan
+Fakfak	132.3	-2.9167	Wikipedia: Fakfak
+Fatehpur Sikri	77.661	27.091	Wikipedia: Fatehpur Sikri
+Fayd	42.5188	27.1132	OSM Nominatim: Fayd, Ash Shinan, Ḥa'il Province, Saudi Arabia
+Fez	-5.0033	34.0433	Wikipedia: Fez, Morocco
+Figuig	-1.2269	32.1167	Wikipedia: Figuig
+Firuzabad	52.5714	28.8444	Wikipedia: Firuzabad, Fars
+Fomboni	43.7425	-12.28	Wikipedia: Fomboni
+Foča	18.7747	43.5064	Wikipedia: Foča
+Fuzhou	119.2964	26.0743	Wikipedia: Fuzhou
+Gabala	47.8458	40.9814	Wikidata Q244236
+Gabès	10.1167	33.8833	Wikipedia: Gabès
+Gafsa	8.7842	34.4225	Wikipedia: Gafsa
+Ganja	46.3606	40.6828	Wikipedia: Ganja, Azerbaijan
+Gao	-0.05	16.2667	Wikipedia: Gao
+Gaur	88.1333	24.8667	Wikipedia: Gauḍa (city)
+Gaza	34.4597	31.5075	Wikipedia: Gaza City
+Gaziantep	37.3781	37.0658	Wikipedia: Gaziantep
+Gedi	40.0172	-3.3094	Wikipedia: Ruins of Gedi
+George Town (Penang)	100.3292	5.4144	Wikipedia: Penang
+Ghadames	9.5	30.1333	Wikipedia: Ghadames
+Ghardaïa	3.6667	32.4833	Wikipedia: Ghardaïa
+Ghat	10.1758	24.9594	Wikipedia: Ghat, Libya
+Ghazni	68.4233	33.5492	Wikipedia: Ghazni
+Ghulja	81.2777	43.908	Wikipedia: Yining
+Gijduvan	64.6667	40.1	Wikipedia: Gijduvon
+Gimry	46.8456	42.7572	Wikipedia: Gimry
+Gjirokastër	20.1333	40.0667	Wikipedia: Gjirokastër
+Gonbad-e Kavus	55.1658	37.2436	Wikipedia: Gonbad-e Kavus
+Gondar	37.4592	12.6075	Wikipedia: Gondar
+Gorgan (Jurjan)	54.4372	36.8369	Wikipedia: Gorgan
+Gorontalo	123.0614	0.5422	Wikipedia: Gorontalo (city)
+Granada	-3.6	37.175	Wikipedia: Granada
+Great Zimbabwe	30.9333	-20.2667	Wikipedia: Great Zimbabwe
+Gresik	112.6561	-7.1539	Wikipedia: Gresik Regency
+Grozny	45.6986	43.3125	Wikipedia: Grozny
+Guangzhou	113.26	23.13	Wikipedia: Guangzhou
+Guilin	110.296	25.275	Wikipedia: Guilin
+Gulbarga	76.825	17.329	Wikipedia: Kalaburagi
+Gundishapur	48.5167	32.2833	Wikipedia: Gundeshapur
+Gunib	46.9617	42.3867	Wikipedia: Gunib
+Guyuan	106.257	36.01	Wikipedia: Guyuan
+Gwalior	78.1775	26.2125	Wikipedia: Gwalior
+Gwandu	4.6425	12.5022	Wikipedia: Gwandu
+Ha'il	41.6833	27.5167	Wikipedia: Hail (city)
+Hama	36.75	35.135	Wikipedia: Hama
+Hamadan	48.5147	34.7983	Wikipedia: Hamadan
+Hamdallahi	-4.0958	14.3311	Wikipedia: Hamdullahi
+Hami	93.5151	42.8193	Wikipedia: Hami
+Hangzhou	120.153	30.267	Wikipedia: Hangzhou
+Harar	42.1278	9.3111	Wikipedia: Harar
+Hargeisa	44.0667	9.5611	Wikipedia: Hargeisa
+Harran	39.025	36.8708	Wikipedia: Harran
+Hasankeyf	41.4131	37.7147	Wikipedia: Hasankeyf
+Hebron	35.0969	31.5286	Wikipedia: Hebron
+Hegra (Mada'in Salih)	37.9528	26.7917	Wikipedia: Hegra
+Herat	62.2031	34.3419	Wikipedia: Herat
+Hila (Hitu)	128.0861	-3.5819	Wikipedia: Hila, Ambon
+Hilla	44.4314	32.4775	Wikipedia: Hillah
+Hisar	68.5381	38.5264	Wikipedia: Hisor, Tajikistan
+Hit	42.8264	33.645	Wikipedia: Hit, Iraq
+Hobyo	48.5256	5.3514	Wikipedia: Hobyo
+Hodeidah	42.9511	14.8022	Wikipedia: Hodeidah
+Hofuf (al-Ahsa)	49.5865	25.3697	OSM Nominatim: Al-Hofuf, Al Ahsa Governorate, Eastern Province, 36361-7365, Saudi Arabia
+Hohhot (Guihua)	111.749	40.842	Wikipedia: Hohhot
+Homs	36.7094	34.7308	Wikipedia: Homs
+Hormuz	56.46	27.0675	Wikipedia: Hormuz Island
+Huesca	-0.4167	42.1333	Wikipedia: Huesca
+Hyderabad	78.4747	17.3617	Wikipedia: Hyderabad
+Hyderabad (Sindh)	68.3683	25.3792	Wikipedia: Hyderabad, Pakistan
+Ibo	40.6333	-12.35	Wikipedia: Ibo (Mozambique)
+Ilha de Moçambique	40.7328	-15.0367	Wikipedia: Island of Mozambique
+Ilorin	4.55	8.5	Wikipedia: Ilorin
+In Salah	2.4833	27.195	Wikipedia: In Salah
+Ioannina	20.8522	39.6636	Wikipedia: Ioannina
+Isfahan	51.6703	32.6653	Wikipedia: Isfahan
+Isker (Sibir)	68.5195	58.1492	Wikipedia: Qashliq
+Istakhr	52.9094	29.9808	Wikipedia: Istakhr
+Istanbul	28.955	41.0136	Wikipedia: Istanbul
+Istaravshan	69.0064	39.9108	Wikipedia: Istaravshan
+Izmir	27.1322	38.4244	Wikipedia: İzmir
+Iznik	29.7211	40.4292	Wikipedia: İznik
+Jaffa	34.7531	32.0522	Wikipedia: Jaffa
+Jaghbub	24.5169	29.7425	Wikipedia: Jaghbub
+Jailolo	127.5	1.0833	Wikipedia: Jailolo (town)
+Jam	64.5161	34.3966	Wikipedia: Minaret of Jam
+Jambi	103.6	-1.6	Wikipedia: Jambi
+Jaunpur	82.68	25.73	Wikipedia: Jaunpur, Uttar Pradesh
+Jaén	-3.7711	37.7667	Wikipedia: Jaén, Spain
+Jeddah	39.1728	21.5433	Wikipedia: Jeddah
+Jepara	110.6667	-6.5333	Wikipedia: Jepara
+Jerusalem	35.2256	31.7789	Wikipedia: Jerusalem
+Jibla	44.15	13.9167	Wikipedia: Jibla, Yemen
+Jijiga	42.8	9.35	Wikipedia: Jijiga
+Jimma	36.8333	7.6667	Wikipedia: Jimma
+Jinan	117.0207	36.6702	Wikipedia: Jinan
+Jining	116.5871	35.4151	Wikipedia: Jining
+Jinjipu (Wuzhong)	106.1986	37.9978	Wikipedia: Wuzhong, Ningxia
+Jiroft	57.7447	28.6797	Wikipedia: Jiroft
+Jiuquan (Suzhou)	98.4943	39.7334	Wikipedia: Jiuquan
+Johor	103.7611	1.4556	Wikipedia: Johor Bahru
+Jolo	121	6.05	Wikipedia: Jolo, Sulu
+Junagadh	70.4579	21.5222	Wikipedia: Junagadh
+Kabul	69.1783	34.5253	Wikipedia: Kabul
+Kaifeng	114.345	34.795	Wikipedia: Kaifeng
+Kairouan	10.1008	35.6772	Wikipedia: Kairouan
+Kalat	66.589	29.03	Wikipedia: Kalat, Balochistan
+Kampala	32.5811	0.3136	Wikipedia: Kampala
+Kampong Cham	105.462	11.987	Wikipedia: Kampong Cham (city)
+Kandahar	65.7158	31.62	Wikipedia: Kandahar
+Kankan	-9.3	10.3833	Wikipedia: Kankan
+Kannauj	79.919	27.0564	Wikipedia: Kannauj
+Kannur	75.3704	11.8745	Wikipedia: Kannur
+Kano	8.5167	12	Wikipedia: Kano (city)
+Karachayevsk	41.9169	43.7731	Wikipedia: Karachayevsk
+Karaman	33.2181	37.1819	Wikipedia: Karaman
+Karbala	44.0333	32.6167	Wikipedia: Karbala
+Karonga	33.9333	-9.9333	Wikidata Q1022512
+Kars	43.0958	40.6078	Wikipedia: Kars
+Kashan	51.4325	33.9825	Wikipedia: Kashan
+Kashgar	75.9938	39.4681	Wikipedia: Kashgar
+Kasimov	41.4	54.9333	Wikipedia: Kasimov
+Kasongo	26.65	-4.45	Wikipedia: Kasongo
+Kassala	36.4	15.45	Wikipedia: Kassala
+Kastamonu	33.7764	41.3764	Wikipedia: Kastamonu
+Kath	60.75	41.6833	Wikipedia: Beruniy
+Katsina	7.6008	12.9889	Wikipedia: Katsina (city)
+Kayalpatnam	78.1245	8.564	Wikipedia: Kayalpatnam
+Kayseri	35.4875	38.7225	Wikipedia: Kayseri
+Kazan	49.1089	55.7964	Wikipedia: Kazan
+Kazerun	51.6539	29.6189	Wikipedia: Kazerun
+Kefe (Feodosia)	35.3792	45.0342	Wikipedia: Feodosia
+Kerak	35.7	31.1833	Wikipedia: Al-Karak
+Keren	38.4581	15.7778	Wikipedia: Keren, Eritrea
+Keriya	81.6667	36.85	Wikipedia: Keriya Town
+Kerman	57.0575	30.2625	Wikipedia: Kerman
+Kermanshah	47.0911	34.3369	Wikipedia: Kermanshah
+Kezlev (Yevpatoria)	33.3681	45.1939	Wikipedia: Yevpatoria
+Khambhat (Cambay)	72.62	22.3	Wikipedia: Khambhāt
+Khaybar	39.2925	25.6986	Wikipedia: Khaybar
+Khiva	60.3611	41.3814	Wikipedia: Khiva
+Khotan	79.9167	37.1167	Wikipedia: Hotan
+Khoy	44.9542	38.5464	Wikipedia: Khoy
+Khujand	69.6319	40.2794	Wikipedia: Khujand
+Khunzakh	46.7073	42.5457	Wikipedia: Khunzakh
+Kilwa	39.5128	-8.96	Wikipedia: Kilwa Kisiwani
+Kilwa Kivinje	39.4117	-8.756	Wikipedia: Kilwa Kivinje
+Kirkuk	44.3167	35.4667	Wikipedia: Kirkuk
+Kish	53.975	26.535	Wikipedia: Kish Island
+Kismayo	42.5453	-0.3581	Wikipedia: Kismayo
+Kizlyar	46.7139	43.8547	Wikipedia: Kizlyar
+Klang (Selangor)	101.45	3.0333	Wikipedia: Klang (city)
+Kobbei	23.9667	14.0667	Wikipedia: Kobbei
+Kodungallur	76.1946	10.2338	Wikipedia: Kodungallur
+Kokand	70.9425	40.5286	Wikipedia: Kokand
+Komotini	25.4042	41.1219	Wikipedia: Komotini
+Kong	-4.6167	9.15	Wikipedia: Kong, Ivory Coast
+Konya	32.4931	37.8744	Wikipedia: Konya
+Konye-Urgench	59.152	42.3257	Wikipedia: Konye-Urgench
+Korla	86.1746	41.7259	Wikipedia: Korla
+Kota Bharu (Kelantan)	102.25	6.1333	Wikipedia: Kota Bharu
+Kotawaringin (Pangkalan Bun)	111.6167	-2.6833	Wikipedia: Pangkalan Bun
+Koumbi Saleh	-7.9686	15.7656	Wikipedia: Koumbi Saleh
+Kuala Kangsar (Perak)	100.9333	4.7667	Wikipedia: Kuala Kangsar (town)
+Kuala Terengganu	103.1361	5.3292	Wikipedia: Kuala Terengganu
+Kubachi	47.5973	42.0951	OSM Nominatim: Kubachi, сельское поселение Село Кубачи, Dakhadayevsky District, Dagestan, North Caucasian
+Kucha	82.9322	41.7156	Wikipedia: Kucha
+Kuching	110.3439	1.5575	Wikipedia: Kuching
+Kudus	110.8417	-6.8078	OSM Nominatim: Kudus, Central Java, 59318, Indonesia
+Kufa	44.4	32.03	Wikipedia: Kufa
+Kufra	23.2833	24.1833	Wikipedia: Kufra
+Kukawa	13.5683	12.925	Wikipedia: Kukawa
+Kulob	69.7819	37.9092	Wikipedia: Kulob
+Kumasi	-1.625	6.7	Wikipedia: Kumasi
+Kumukh (Ghazi-Ghumuq)	47.1175	42.1706	Wikipedia: Kumukh
+Kunduz	68.8681	36.7286	Wikipedia: Kunduz
+Kunming	102.7094	25.0464	Wikipedia: Kunming
+Kutai (Tenggarong)	116.9667	-0.4	Wikipedia: Tenggarong
+Kuwait	47.9783	29.3697	Wikipedia: Kuwait City
+Kütahya	29.9833	39.4167	Wikipedia: Kütahya
+Labuha (Bacan)	127.4806	-0.6278	Wikipedia: Labuha
+Labuhan Deli	98.6738	3.7321	OSM Nominatim: Labuhan Deli, Medan Marelan, City of Medan, North Sumatra, 20254, Indonesia
+Labé	-12.2833	11.3167	Wikipedia: Labé
+Lahore	74.3436	31.5497	Wikipedia: Lahore
+Lamu	40.9022	-2.2694	Wikipedia: Lamu
+Lamuri (Lamreh)	95.5273	5.5944	OSM Nominatim: Lamreh, Mesjid Raya, Aceh Besar, Aceh, Indonesia
+Langzhong	106.005	31.558	Wikipedia: Langzhong
+Lankaran	48.8511	38.7536	Wikipedia: Lankaran
+Lanzhou	103.8268	36.0606	Wikipedia: Lanzhou
+Lar	54.3231	27.6619	Wikipedia: Lar, Iran
+Larissa	22.4167	39.6417	Wikipedia: Larissa
+Las Khorey	48.2167	11.1833	Wikipedia: Las Khorey
+Lasem	111.4516	-6.6921	OSM Nominatim: Lasem, Rembang, Central Java, 59271, Indonesia
+Latakia	35.7781	35.52	Wikipedia: Latakia
+Lhasa	91.1175	29.6539	Wikipedia: Lhasa
+Limmu Genet	36.95	8.1	OSM Nominatim: Genet, Jimma, Oromia Region, Ethiopia
+Lindi	39.7144	-9.9969	Wikipedia: Lindi
+Linqing	115.7061	36.8494	Wikipedia: Linqing
+Lintao (Didao)	103.8563	35.3757	OSM Nominatim: Lintao, Lintao County, Dingxi Prefecture, Gansu, China
+Linxia (Hezhou)	103.2422	35.6047	Wikipedia: Linxia City
+Lisbon	-9.15	38.7253	Wikipedia: Lisbon
+Lleida	0.6333	41.6167	Wikipedia: Lleida
+Lucera	15.3376	41.5083	OSM Nominatim: Lucera, Foggia, Apulia, 71036, Italy
+Lucknow	80.95	26.85	Wikipedia: Lucknow
+Luuq	42.5972	3.6981	Wikipedia: Luuq
+Ma'arrat al-Nu'man	36.6717	35.6386	Wikipedia: Maarat al-Numan
+Madinah	39.61	24.47	Wikipedia: Medina
+Mafia	39.7833	-7.85	Wikipedia: Mafia Island
+Mahajanga	46.3167	-15.7167	Wikipedia: Mahajanga
+Mahan	57.2914	30.0611	Wikipedia: Mahan, Iran
+Mahdia	11.0667	35.5	Wikipedia: Mahdia
+Majalis (Kaitag)	47.8333	42.1247	Wikipedia: Madzhalis
+Majene (Mandar)	118.96	-3.54	Wikipedia: Majene
+Makassar	119.4136	-5.1331	Wikipedia: Makassar
+Makkah	39.8233	21.4225	Wikipedia: Mecca
+Malacca	102.25	2.2	Wikipedia: Malacca
+Malatya	38.3167	38.3502	Wikipedia: Malatya
+Malindi	40.13	-3.2236	Wikipedia: Malindi
+Malé	73.5089	4.1753	Wikipedia: Malé
+Manama	50.5875	26.2233	Wikipedia: Manama
+Mandalay	96.0844	21.9831	Wikipedia: Mandalay
+Mandu	75.4158	22.3353	Wikipedia: Mandu, Madhya Pradesh
+Mangochi	35.2667	-14.4667	Wikipedia: Mangochi
+Manisa	27.4292	38.6144	Wikipedia: Manisa
+Mansura	68.7769	25.8811	Wikipedia: Mansura, Sindh
+Mao (Kanem)	15.3133	14.1194	Wikipedia: Mao, Chad
+Maradi	7.1	13.4833	Wikipedia: Maradi, Niger
+Maragheh	46.2378	37.3894	Wikipedia: Maragheh
+Maralbexi	78.575	39.7786	Wikipedia: Maralbexi County
+Marawi	124.285	8.0031	Wikipedia: Marawi
+Maraş	36.9333	37.5833	Wikipedia: Kahramanmaraş
+Mardin	40.735	37.3131	Wikipedia: Mardin
+Margilan	71.7247	40.4711	Wikipedia: Margilan
+Marib	45.323	15.4579	OSM Nominatim: Marib, Marib City District, Marib Governorate, Yemen
+Marrakesh	-8.0089	31.63	Wikipedia: Marrakesh
+Martapura	114.8333	-3.45	Wikipedia: Martapura, South Kalimantan
+Mascara	0.1333	35.4	Wikidata Q545707
+Mashhad	59.5433	36.3264	Wikipedia: Mashhad
+Massawa	39.4637	15.6032	OSM Nominatim: Massawa, Northern Red Sea Region, Eritrea
+Massenya	16.1667	11.4	Wikipedia: Massenya
+Maykop	40.0833	44.6	Wikipedia: Maykop
+Maymana	64.7837	35.9209	OSM Nominatim: Maymana, Faryab Province, Afghanistan
+Maynila	120.9772	14.5958	Wikipedia: Manila
+Mazar-i Sharif	67.1167	36.7	Wikipedia: Mazar-i-Sharif
+Mazara	12.5833	37.65	Wikipedia: Mazara del Vallo
+Mdina (Malta)	14.4031	35.8858	Wikipedia: Mdina
+Medina Baye (Kaolack)	-16.0756	14.165	Wikipedia: Kaolack
+Medinaceli	-2.4347	41.1717	Wikipedia: Medinaceli
+Meknes	-5.5547	33.895	Wikipedia: Meknes
+Mempawah	108.9566	0.3624	OSM Nominatim: Mempawah, West Kalimantan, Indonesia
+Merca	44.7656	1.7133	Wikipedia: Merca
+Mergui (Myeik)	98.6	12.4333	Wikipedia: Myeik, Myanmar
+Merowe	31.8167	18.4833	Wikipedia: Merowe, Sudan
+Merv	62.1925	37.6628	Wikipedia: Merv
+Metemma	36.2	12.9667	Wikipedia: Metemma
+Mikindani	40.1178	-10.2817	Wikipedia: Mikindani
+Mirbat	54.6922	16.9886	Wikipedia: Mirbat
+Mitsamiouli	43.2833	-11.3833	Wikipedia: Mitsamiouli
+Mocha	43.25	13.3203	Wikipedia: Mokha
+Mogadishu	45.3419	2.0392	Wikipedia: Mogadishu
+Mombasa	39.6667	-4.05	Wikipedia: Mombasa
+Monastir	10.8194	35.7694	Wikipedia: Monastir, Tunisia
+Moroni	43.256	-11.699	Wikipedia: Moroni, Comoros
+Mostar	17.8075	43.3436	Wikipedia: Mostar
+Mosul	43.1292	36.3417	Wikipedia: Mosul
+Mrauk U	93.1925	20.59	Wikipedia: Mrauk U
+Mukalla	49.1333	14.5333	Wikipedia: Mukalla
+Multan	71.4697	30.1978	Wikipedia: Multan
+Muntok (Bangka)	105.0833	-2	Wikipedia: Muntok
+Murcia	-1.1303	37.9833	Wikipedia: Murcia
+Murshidabad	88.27	24.18	Wikipedia: Murshidabad
+Murzuq	13.9	25.9	Wikipedia: Murzuk
+Muscat	58.4083	23.5889	Wikipedia: Muscat
+Mutsamudu	44.3939	-12.1675	Wikipedia: Mutsamudu
+Málaga	-4.42	36.7194	Wikipedia: Málaga
+Mérida	-6.3333	38.9	Wikipedia: Mérida, Spain
+Nablus	35.2608	32.2211	Wikipedia: Nablus
+Nagore	79.85	10.82	Wikipedia: Nagore
+Nain	53.0844	32.8578	Wikipedia: Nain, Iran
+Najaf	44.33	32	Wikipedia: Najaf
+Najiaying	102.7343	24.1811	Wikipedia: Najiaying Mosque
+Najran	44.1322	17.4917	Wikipedia: Najran
+Nakhchivan	45.4106	39.2161	Wikipedia: Nakhchivan (city)
+Nalchik	43.6167	43.4833	Wikipedia: Nalchik
+Nanjing	118.7789	32.0608	Wikipedia: Nanjing
+Nasaf (Karshi)	65.7847	38.8611	Wikipedia: Qarshi
+Natanz	51.9136	33.5072	Wikipedia: Natanz
+Nazran	44.7667	43.2167	Wikipedia: Nazran
+Ndiassane	-16.8333	14.9167	Wikidata Q3337475
+Negash	39.5989	13.8814	Wikipedia: Negash
+Ngazargamu	12.3667	13.0833	Wikipedia: Ngazargamu
+Niani	-8.3849	11.3775	OSM Nominatim: Niani, Mandiana Prefecture, Kankan Region, Guinea
+Nicosia	33.365	35.1725	Wikipedia: Nicosia
+Ningbo (Mingzhou)	121.6245	29.8603	Wikipedia: Ningbo
+Nioro	-9.55	15.1833	Wikipedia: Nioro du Sahel
+Nisa	58.195	37.9667	Wikipedia: Nisa, Turkmenistan
+Nishapur	58.7933	36.2061	Wikipedia: Nishapur
+Nizwa	57.5333	22.9333	Wikipedia: Nizwa
+Niğde	34.6792	37.9667	Wikipedia: Niğde
+Niš	21.8958	43.3208	Wikipedia: Niš
+Nkhotakota	34.3	-12.9167	Wikipedia: Nkhotakota
+Nosy Be	48.2675	-13.315	Wikipedia: Nosy Be
+Novi Pazar	20.5161	43.1378	Wikipedia: Novi Pazar
+Nusaybin	41.2153	37.075	Wikipedia: Nusaybin
+Nyala	24.8833	12.05	Wikipedia: Nyala, Sudan
+Nyangwe	26.1833	-4.2167	Wikipedia: Nyangwe
+Obock	43.2922	11.964	OSM Nominatim: Obock, Djibouti
+Ohrid	20.8017	41.1169	Wikipedia: Ohrid
+Old Dongola	30.7439	18.2231	Wikipedia: Old Dongola
+Omdurman	32.4828	15.6403	Wikipedia: Omdurman
+Oran	-0.6331	35.6969	Wikipedia: Oran
+Ordubad	46.0278	38.9081	Wikipedia: Ordubad
+Osh	72.8	40.53	Wikipedia: Osh
+Otrar	68.3028	42.8525	Wikipedia: Otrar
+Ouadane	-11.6167	20.9167	Wikipedia: Ouadane
+Ouagadougou	-1.5275	12.3686	Wikipedia: Ouagadougou
+Oualata	-7.025	17.3	Wikipedia: Oualata
+Ouargla	5.3167	31.95	Wikipedia: Ouargla
+Oudong	104.7425	11.8239	Wikipedia: Oudong
+Oujda	-1.9114	34.6867	Wikipedia: Oujda
+Padang	100.3531	-0.95	Wikipedia: Padang
+Pagaruyung	100.6692	-0.4394	Wikipedia: Pagaruyung Palace
+Pakpattan	73.3839	30.3442	Wikipedia: Pakpattan
+Palembang	104.7556	-2.9861	Wikipedia: Palembang
+Palermo	13.3517	38.1111	Wikipedia: Palermo
+Palma (Mayurqa)	2.65	39.5667	Wikipedia: Palma de Mallorca
+Palmyra	38.2681	34.5514	Wikipedia: Palmyra
+Palopo (Luwu)	120.2	-3	Wikipedia: Palopo
+Pandua	88.153	25.14	Wikipedia: Pandua, Malda
+Panduranga (Phan Rang)	108.9833	11.5667	Wikipedia: Phan Rang–Tháp Chàm
+Pangani	38.9833	-5.4	Wikipedia: Pangani
+Panipat	76.97	29.3875	Wikipedia: Panipat
+Panjakent	67.6167	39.5	Wikipedia: Panjakent
+Pariaman	100.1178	-0.6264	Wikipedia: Pariaman
+Pasuruan	112.9065	-7.6406	Wikipedia: Pasuruan
+Patan (Gujarat)	72.125	23.85	Wikipedia: Patan, Gujarat
+Pate	41.05	-2.1	Wikipedia: Pate Island
+Patna	85.1375	25.5939	Wikipedia: Patna
+Pattani	101.2508	6.8664	Wikipedia: Pattani, Thailand
+Paykand	64.0079	39.5861	OSM Nominatim: Paikend fortress, Poykendga yo'l, Kyzyl Ravat, Karakul District, Bukhara Region, Uzbekista
+Pegu (Bago)	96.4833	17.3333	Wikipedia: Bago, Myanmar
+Peja	20.2886	42.6594	OSM Nominatim: Pejë, Municipality of Peja, District of Peja, 39000, Kosovo
+Pekan (Pahang)	103.4167	3.5	Wikipedia: Pekan, Pahang
+Penyengat (Riau)	104.4175	0.9278	Wikipedia: Penyengat Island
+Perlak (Peureulak)	97.8833	4.7895	OSM Nominatim: Peureulak, Aceh Timur, Aceh, Indonesia
+Peshawar	71.5675	34.0144	Wikipedia: Peshawar
+Pidie (Sigli)	95.9594	5.3844	Wikipedia: Sigli
+Pingliang	106.6649	35.5424	Wikipedia: Pingliang
+Pire	-16.74	15.0075	Wikipedia: Pire Goureye
+Plovdiv (Filibe)	24.75	42.15	Wikipedia: Plovdiv
+Podor	-15.0333	16.6167	Wikipedia: Podor
+Ponnani	75.9	10.77	Wikipedia: Ponnani
+Pontianak	109.3414	-0.0206	Wikipedia: Pontianak
+Pristina	21.1667	42.6667	Wikipedia: Pristina
+Prizren	20.7392	42.2128	Wikipedia: Prizren
+Pécs	18.2331	46.0708	Wikipedia: Pécs
+Qal'at Bani Hammad	4.7933	35.8139	Wikipedia: Qal'at Bani Hammad
+Qalhat	59.3667	22.7	Wikipedia: Qalhat
+Qandala	49.8739	11.4711	Wikipedia: Qandala
+Qatif	49.996	26.556	Wikipedia: Qatif
+Qazvin	50.0069	36.2886	Wikipedia: Qazvin
+Qom	50.8764	34.64	Wikipedia: Qom
+Quanzhou	118.6757	24.8744	Wikipedia: Quanzhou
+Quba	48.5125	41.3597	Wikipedia: Quba
+Quelimane	36.8902	-17.8775	OSM Nominatim: Quelimane, Cidade de Quelimane, Zambezia Province, Zona Centro, 2400, Mozambique
+Qus	32.7667	25.9333	Wikipedia: Qus
+Rabat	-6.8414	34.0211	Wikipedia: Rabat
+Rabigh	39.0333	22.8	Wikidata Q27274
+Rada'a	44.8403	14.4145	OSM Nominatim: Rada'a, Rada' District, Al Bayda' Governorate, Yemen
+Rahba (Mayadin)	40.4533	35.0183	Wikipedia: Mayadin
+Rajmahal	87.84	25.05	Wikipedia: Rajmahal
+Ramla	34.8625	31.9275	Wikipedia: Ramla
+Rampur	79	28.8	Wikipedia: Rampur, Uttar Pradesh
+Raqqa	39.01	35.95	Wikipedia: Raqqa
+Ras al-Khaimah (Julfar)	55.9431	25.7886	Wikipedia: Ras Al Khaimah
+Rasht	49.5889	37.2744	Wikipedia: Rasht
+Rayy	51.4344	35.5975	Wikipedia: Ray, Iran
+Razgrad	26.5167	43.5333	Wikipedia: Razgrad
+Rengat (Indragiri)	102.5469	-0.375	Wikipedia: Rengat
+Riyadh	46.715	24.6383	Wikipedia: Riyadh
+Rohtas Fort	73.5753	32.9686	Wikipedia: Rohtas Fort
+Ronda	-5.1647	36.7372	Wikipedia: Ronda
+Rosetta	30.4164	31.4044	Wikipedia: Rosetta
+Ruse	25.9539	43.8231	Wikipedia: Ruse, Bulgaria
+Rustaq	57.4244	23.3908	Wikipedia: Rustaq
+Sa'dah	43.7592	16.94	Wikipedia: Saada
+Sabha	14.4264	27.0389	Wikipedia: Sabha, Libya
+Sabzevar	57.6764	36.2125	Wikipedia: Sabzevar
+Safed	35.4983	32.9658	Wikipedia: Safed
+Safi	-9.2333	32.2833	Wikipedia: Safi, Morocco
+Salaga	-0.5167	8.55	Wikipedia: Salaga
+Samarkand	66.9758	39.6547	Wikipedia: Samarkand
+Samarra	43.8742	34.1983	Wikipedia: Samarra
+Sambas	109.3042	1.3625	Wikipedia: Sambas (town)
+Samudera Pasai	97.222	5.1022	OSM Nominatim: Samudera, Aceh Utara, Aceh, Indonesia
+Sanaa	44.2064	15.3483	Wikipedia: Sanaa
+Sanya (Utsul)	109.5036	18.2533	Wikipedia: Sanya
+Sarai	47.4562	47.1679	OSM Nominatim: Selitrennoye, Селитренский сельсовет, Kharabalinsky District, Astrakhan Oblast, Southern F
+Sarajevo	18.4131	43.8564	Wikipedia: Sarajevo
+Sarakhs	61.1589	36.5425	Wikipedia: Sarakhs
+Sari	53.0583	36.5606	Wikipedia: Sari, Iran
+Sasaram	84.03	24.95	Wikipedia: Sasaram
+Sehwan	67.8594	26.4193	Wikipedia: Sehwan
+Seiyun	48.7833	15.9667	Wikipedia: Seiyun
+Selaparang (Lombok)	116.601	-8.5477	OSM Nominatim: Selaparang, Lombok Timur, West Nusa Tenggara, 83657, Indonesia
+Semarang	110.4225	-6.99	Wikipedia: Semarang
+Semnan	53.3833	35.5811	Wikipedia: Semnan, Iran
+Sengkang (Wajo)	120.0261	-4.1234	OSM Nominatim: Sengkang, South Sulawesi, 90911, Indonesia
+Sennar	33.5833	13.55	Wikipedia: Sennar
+Seri Menanti	102.1667	2.7	Wikipedia: Seri Menanti
+Serres	23.55	41.0833	Wikipedia: Serres
+Seville	-5.995	37.3886	Wikipedia: Seville
+Sfax	10.76	34.74	Wikipedia: Sfax
+Shadian	103.2391	23.5287	OSM Nominatim: Shadian, Gejiu City, Honghe, Yunnan, China
+Shahrisabz (Kesh)	66.8333	39.05	Wikipedia: Shahrisabz
+Shaki	47.1706	41.1919	Wikipedia: Shaki, Azerbaijan
+Shali	45.9	43.15	Wikipedia: Shali, Chechen Republic
+Shamakhi	48.6414	40.6303	Wikipedia: Shamakhi
+Shangdu (Xanadu)	116.1852	42.358	Wikipedia: Shangdu
+Sheikh Hussein	40.7	7.75	Wikipedia: Sheikh Hussein
+Shendi	33.4333	16.6833	Wikipedia: Shendi
+Shibam	48.6267	15.9269	Wikipedia: Shibam
+Shiraz	52.5425	29.61	Wikipedia: Shiraz
+Shkodër	19.5119	42.0681	Wikipedia: Shkodër
+Shumen	26.9333	43.2833	Wikipedia: Shumen
+Shusha	46.7483	39.7583	Wikipedia: Shusha
+Shushtar	48.8594	32.045	Wikipedia: Shoushtar
+Shymkent	69.5958	42.3167	Wikipedia: Shymkent
+Siak	102.0519	0.7956	Wikipedia: Siak Sri Indrapura
+Sialkot	74.5311	32.4925	Wikipedia: Sialkot
+Sidon	35.3758	33.5606	Wikipedia: Sidon
+Sijilmasa	-4.28	31.28	Wikipedia: Sijilmasa
+Silvan (Mayyafariqin)	41.0014	38.1422	Wikipedia: Silvan, Diyarbakır
+Silves	-8.4389	37.1869	Wikipedia: Silves, Portugal
+Simunul	119.8213	4.898	Wikipedia: Simunul
+Singapore	103.8333	1.2833	Wikipedia: Singapore
+Sinop	35.1511	42.0267	Wikipedia: Sinop, Turkey
+Siraf	52.3467	27.665	Wikipedia: Bandar Siraf
+Sirhind	76.3833	30.6167	Wikipedia: Sirhind
+Sivas	37.015	39.7506	Wikipedia: Sivas
+Siwa	25.5194	29.2053	Wikipedia: Siwa Oasis
+Skopje	21.4317	41.9961	Wikipedia: Skopje
+Sofala	34.7167	-20.15	Wikipedia: Sofala
+Sofia	23.33	42.7	Wikipedia: Sofia
+Sohar	56.7493	24.362	OSM Nominatim: Sohar Fort, Al Suq Street, Hadirah, Sohar Province, Al Batinah North Governorate, Oman
+Sokoto	5.25	13.0833	Wikipedia: Sokoto State
+Solkhat	35.0886	45.0292	Wikipedia: Staryi Krym
+Sonargaon	90.5978	23.6475	Wikipedia: Sonargaon
+Sousse	10.6333	35.8333	Wikipedia: Sousse
+Srinagar	74.79	34.09	Wikipedia: Srinagar
+Srirangapatna	76.704	12.414	Wikipedia: Srirangapatna
+Stanley Falls (Kisangani)	25.2	0.5167	Wikipedia: Kisangani
+Suakin	37.33	19.1025	Wikipedia: Suakin
+Sukadana	109.95	-1.25	Wikipedia: Sukadana
+Sukhumi	41.0192	43.0036	Wikipedia: Sukhumi
+Sulaymaniyah	45.4356	35.5572	Wikipedia: Sulaymaniyah
+Sultaniyya	48.7944	36.4342	Wikipedia: Soltaniyeh
+Sumbawa Besar	117.4167	-8.5	Wikipedia: Sumbawa Besar
+Sumenep	113.8667	-7.0167	Wikipedia: Sumenep Regency
+Sunda Kelapa (Batavia)	106.8086	-6.1239	Wikipedia: Sunda Kelapa
+Sur	59.5289	22.5667	Wikipedia: Sur, Oman
+Surabaya	112.7378	-7.2458	Wikipedia: Surabaya
+Surakarta	110.8167	-7.5667	Wikipedia: Surakarta
+Surat	72.84	21.205	Wikipedia: Surat
+Sylhet	91.8667	24.9	Wikipedia: Sylhet
+Ségou	-6.2667	13.45	Wikipedia: Ségou
+Söğüt	30.1814	40.0186	Wikipedia: Söğüt
+Ta'izz	44.0215	13.5752	OSM Nominatim: Ta'izz, Al Qahirah District, Ta'izz Governorate, Yemen
+Tabas	56.9281	33.5961	Wikipedia: Tabas
+Tabora	32.8	-5.0167	Wikipedia: Tabora
+Tabriz	46.3	38.0667	Wikipedia: Tabriz
+Tabuk	36.5789	28.3972	Wikipedia: Tabuk, Saudi Arabia
+Tacheng (Chuguchak)	82.9869	46.7517	Wikipedia: Tacheng
+Tadjoura	42.8833	11.7833	Wikipedia: Tadjoura
+Tahert	1.3167	35.3667	Wikipedia: Tiaret
+Taif	40.4062	21.2751	Wikipedia: Taif
+Takaungu	39.85	-3.6833	Wikipedia: Takaungu
+Tamegroute	-5.6667	30.2667	Wikipedia: Tamegroute
+Tanga	39.0992	-5.0742	Wikipedia: Tanga, Tanzania
+Tangier	-5.8039	35.7767	Wikipedia: Tangier
+Tanjung Balai (Asahan)	99.8021	2.9703	OSM Nominatim: City of Tanjung Balai, North Sumatra, Indonesia
+Tanta	31	30.7833	Wikipedia: Tanta
+Taoudenni	-3.9833	22.6667	Wikipedia: Taoudenni
+Taraz	71.3667	42.9	Wikipedia: Taraz
+Tarim	48.9967	16.0564	OSM Nominatim: Tarim, Tarim District, Hadramaut Governorate, Yemen
+Tarki	47.4986	42.9472	Wikipedia: Tarki
+Taroudant	-8.8806	30.471	Wikipedia: Taroudant
+Tashkent	69.2797	41.3111	Wikipedia: Tashkent
+Tayma	38.5439	27.6297	Wikipedia: Tayma
+Tbilisi	44.7925	41.7225	Wikipedia: Tbilisi
+Tegal	109.1375	-6.8675	Wikipedia: Tegal
+Tegalsari (Ponorogo)	111.4628	-7.8694	Wikipedia: Ponorogo Regency
+Termez	67.2833	37.2167	Wikipedia: Termez
+Ternate	127.3819	0.78	Wikipedia: Ternate
+Tetouan	-5.3667	35.5667	Wikipedia: Tétouan
+Thatta	67.9244	24.7461	Wikipedia: Thatta
+Thessaloniki	22.9356	40.6403	Wikipedia: Thessaloniki
+Tianjin	117.2054	39.1336	Wikipedia: Tianjin
+Tianshui	105.7248	34.5815	Wikipedia: Tianshui
+Tiberias	35.5333	32.7944	Wikipedia: Tiberias
+Tichitt	-9.4917	18.4417	Wikipedia: Tichit
+Tidore	127.4	0.6833	Wikipedia: Tidore
+Tikrit	43.68	34.61	Wikipedia: Tikrit
+Timbo	-11.8333	10.6333	Wikipedia: Timbo, Guinea
+Timbuktu	-3.0094	16.7758	Wikipedia: Timbuktu
+Timimoun	-0.2389	29.2628	Wikipedia: Timimoun
+Timișoara	21.23	45.7597	Wikipedia: Timișoara
+Tinmel	-8.2286	30.9847	Wikipedia: Tinmel
+Tirana	19.8181	41.3283	Wikipedia: Tirana
+Tivaouane	-16.8167	14.95	Wikipedia: Tivaouane
+Tlemcen	-1.3167	34.8828	Wikipedia: Tlemcen
+Tokar	37.7347	18.4296	OSM Nominatim: طوكر, Tokar, Red Sea State, Sudan
+Tokat	36.5542	40.3139	Wikipedia: Tokat
+Toledo	-4.0244	39.8567	Wikipedia: Toledo, Spain
+Tongxin	105.8954	36.9544	Wikipedia: Tongxin County
+Torbat-e Jam	60.625	35.2431	Wikipedia: Torbat-e Jam
+Tortosa	0.5209	40.811	OSM Nominatim: Tortosa, Baix Ebre, Tarragona, Catalonia, Spain
+Touba	-15.8833	14.8667	Wikipedia: Touba
+Tozeur	8.1333	33.9167	Wikipedia: Tozeur
+Trabzon	39.7225	41.005	Wikipedia: Trabzon
+Travnik	17.6597	44.2264	Wikipedia: Travnik
+Tripoli	13.1875	32.8875	Wikipedia: Tripoli, Libya
+Tripoli (Lebanon)	35.8344	34.4367	Wikipedia: Tripoli, Lebanon
+Troloyo (Trowulan)	112.391	-7.5419	Wikipedia: Trowulan
+Tsingoni	45.1113	-12.7858	Wikipedia: Tsingoni
+Tsudakhar	47.1592	42.3421	OSM Nominatim: Цудахар, Цудахарский сельсовет, Levashinsky District, Dagestan, North Caucasian Federal Di
+Tuban	112.05	-6.9	Wikipedia: Tuban
+Tudela	-1.6067	42.0653	Wikipedia: Tudela
+Tumbatu	39.2231	-5.8186	Wikipedia: Tumbatu
+Tunis	10.1817	36.8064	Wikipedia: Tunis
+Turkestan	68.2692	43.3019	Wikipedia: Turkistan (city)
+Turpan	89.1895	42.9512	Wikipedia: Turpan
+Tus	59.5097	36.4792	Wikipedia: Tus, Iran
+Tuzla	18.6761	44.5381	Wikipedia: Tuzla
+Tyre	35.1961	33.2708	Wikipedia: Tyre, Lebanon
+Uch	71.0667	29.2333	Wikipedia: Uch
+Ufa	55.9475	54.7261	Wikipedia: Ufa
+Ujiji	29.675	-4.9111	Wikipedia: Ujiji
+Unayzah	43.9875	26.0906	Wikipedia: Unaizah
+Untsukul	46.7919	42.7122	Wikipedia: Untsukul
+Urfa (Edessa)	38.7917	37.1583	Wikipedia: Urfa
+Urmia	45.0647	37.5439	Wikipedia: Urmia
+Uyaynah	46.3914	24.9053	Wikipedia: Uyayna
+Uzgen	73.3	40.7667	Wikipedia: Özgön
+Valencia	-0.3764	39.47	Wikipedia: Valencia
+Van	43.38	38.4942	Wikipedia: Van, Turkey
+Vanga	39.218	-4.659	OSM Nominatim: Vanga, Lunga Lunga, Kwale, Kenya
+Varamin	51.6364	35.3503	Wikipedia: Varamin
+Vedeno	46.1103	42.9569	Wikipedia: Vedeno
+Vohipeno	47.8333	-22.35	Wikipedia: Vohipeno
+Vohémar	50	-13.35	Wikipedia: Vohemar
+Wa	-2.5054	10.0623	OSM Nominatim: Wa, Wa Municipal District, Upper West Region, Ghana
+Wad Medani	33.5167	14.4	Wikipedia: Wad Madani
+Waddan	16.1436	29.1611	Wikipedia: Waddan, Libya
+Wadi Halfa	31.3667	21.7833	Wikipedia: Wadi Halfa
+Warsheikh	45.8	2.3	Wikipedia: Warsheikh
+Wasit	46.298	32.188	Wikipedia: Wasit
+Watampone (Bone)	120.3297	-4.5386	Wikipedia: Watampone
+Weishan	100.307	25.227	Wikipedia: Weishan Yi and Hui Autonomous County
+Witu	40.4393	-2.3877	OSM Nominatim: Witu, witu ward, Lamu West, Lamu, Kenya
+Wuwei (Liangzhou)	102.642	37.9283	Wikipedia: Liangzhou, Wuwei
+Xanthi	24.8833	41.1333	Wikipedia: Xanthi
+Xi'an	108.9422	34.2611	Wikipedia: Xi'an
+Xining	101.7804	36.6224	Wikipedia: Xining
+Xunhua (Salar)	102.4891	35.8512	Wikipedia: Xunhua Salar Autonomous County
+Yanbu	38.0619	24.0894	Wikipedia: Yanbu
+Yangzhou	119.4128	32.3944	Wikipedia: Yangzhou
+Yarkand	77.2232	38.3909	Wikipedia: Yarkant County
+Yazd	54.3397	31.8822	Wikipedia: Yazd
+Yendi	-0.0043	9.4324	Wikipedia: Yendi
+Yengisar	76.1714	38.9258	Wikipedia: Yengisar County
+Yerevan	44.5128	40.1778	Wikipedia: Yerevan
+Yinchuan	106.225	38.485	Wikipedia: Yinchuan
+Yogyakarta	110.3644	-7.8014	Wikipedia: Yogyakarta
+Yola	12.46	9.23	Wikipedia: Yola, Nigeria
+Zabid	43.3167	14.2	Wikipedia: Zabid
+Zafar (Salalah)	54.0897	17.0197	Wikipedia: Salalah
+Zagatala	46.6435	41.6307	OSM Nominatim: Zagatala, Zaqatala District, Azerbaijan
+Zamboanga	122.0761	6.9042	Wikipedia: Zamboanga City
+Zanjan	48.4989	36.6806	Wikipedia: Zanjan, Iran
+Zanzibar	39.1913	-6.1624	Wikipedia: Stone Town
+Zaragoza	-0.8833	41.65	Wikipedia: Zaragoza
+Zaranj (Sistan)	61.86	30.96	Wikipedia: Zaranj
+Zaria	7.7	11.0667	Wikipedia: Zaria
+Zawila	15.1279	26.1635	Wikipedia: Zawila
+Zeila	43.4731	11.3539	Wikipedia: Zeila
+Zhangjiachuan	106.205	34.9886	Wikipedia: Zhangjiachuan Hui Autonomous County
+Zhangye (Ganzhou)	100.4499	38.9248	Wikipedia: Zhangye
+Zhangzhou	117.647	24.513	Wikipedia: Zhangzhou
+Zhaotong	103.717	27.338	Wikipedia: Zhaotong
+Zhenjiang	119.424	32.188	Wikipedia: Zhenjiang
+Zinder	8.9883	13.8053	Wikipedia: Zinder
+Zubarah	51.0264	25.9786	Wikipedia: Zubarah
+Ürümqi	87.6125	43.8225	Wikipedia: Ürümqi
