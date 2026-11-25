@@ -1,0 +1,45 @@
+# Inside the deserts: ergs (sand seas) from OpenStreetMap natural=sand areas (ODbL), and hamadas / rocky massifs
+# from Natural Earth geographic regions (public domain). Everything else in a desert is reg (gravel plain), the
+# plain desert colour of biomes.geojson. Writes public/map/deserts.geojson with class "c" = erg | hamada.
+# Usage: python3 build_deserts.py <overpass.json> <ne_10m_geography_regions_polys.geojson> ../../public/map/deserts.geojson
+# overpass.json comes from this Overpass query (out geom), e.g. via https://maps.mail.ru/osm/tools/overpass/api/interpreter:
+#   [out:json][timeout:380];(relation["natural"="sand"]["name"](8,-18,38,63);way["natural"="sand"]["name"](8,-18,38,63););out geom;
+import json, sys
+from shapely.geometry import shape, mapping, Polygon, LineString, MultiPolygon
+from shapely.ops import unary_union, polygonize
+from shapely import set_precision
+
+HAMADA = {   # Natural Earth names: stony plateaus and the mountain massifs that rise out of them
+    "Hamada de Tinrhert", "Hamada du Drâa", "Plat. du Tademaït", "Tassili oua-n-Ahaggar", "Tassili-n-Ajjer",
+    "Al Harüj al Aswad", "Jabal as Sawdä’", "Jabal bin Ghunaymah", "Jilf al Kabir Plateau", "Ennedi Plat.",
+    "Tagant", "AHAGGAR MTS.", "TIBESTI MTS.", "AÏR MTS.",
+}
+
+def osm_polys(el):
+    if el["type"] == "way":
+        pts = [(p["lon"], p["lat"]) for p in el.get("geometry", [])]
+        return [Polygon(pts).buffer(0)] if len(pts) >= 4 and pts[0] == pts[-1] else []
+    lines = lambda role: [LineString([(p["lon"], p["lat"]) for p in m["geometry"]])
+                          for m in el.get("members", []) if m.get("role") == role and len(m.get("geometry", [])) > 1]
+    outer = unary_union(list(polygonize(unary_union(lines("outer")))))
+    inner = unary_union(list(polygonize(unary_union(lines("inner")))))
+    return [outer.difference(inner).buffer(0)] if not outer.is_empty else []
+
+def tidy(g, tol, min_area):
+    g = set_precision(g.simplify(tol, preserve_topology=True), 0.005)
+    return MultiPolygon([p for p in getattr(g, "geoms", [g]) if p.geom_type == "Polygon" and p.area > min_area])
+
+osm, ne, out = sys.argv[1:4]
+ergs = [p for el in json.load(open(osm, encoding="utf-8"))["elements"] for p in osm_polys(el)]
+ergs = [p for p in ergs if p.area > 0.01]              # dune fields of at least ~100 km²
+hamadas = [shape(f["geometry"]).buffer(0) for f in json.load(open(ne, encoding="utf-8"))["features"]
+           if f["properties"]["NAME"] in HAMADA]
+assert len(hamadas) == len(HAMADA), "a Natural Earth name is missing"
+erg = tidy(unary_union(ergs).buffer(0.01).buffer(-0.01), 0.015, 0.01)
+hamada = tidy(unary_union(hamadas).difference(erg), 0.02, 0.02)
+json.dump({"type": "FeatureCollection",
+           "license": "Ergs: © OpenStreetMap contributors (ODbL). Hamadas: Natural Earth (public domain).",
+           "features": [{"type": "Feature", "properties": {"c": "hamada"}, "geometry": mapping(hamada)},
+                        {"type": "Feature", "properties": {"c": "erg"}, "geometry": mapping(erg)}]},
+          open(out, "w"), separators=(",", ":"))
+print("erg polygons:", len(erg.geoms), "| hamada polygons:", len(hamada.geoms))

@@ -309,6 +309,8 @@
       // Biomes from RESOLVE Ecoregions 2017 (CC-BY 4.0), grouped and simplified by docs/map/build_biomes.py.
       biomes: { type: "geojson", data: "/map/biomes.geojson",
                 attribution: '<a href="https://ecoregions.appspot.com">RESOLVE Ecoregions</a> (CC-BY 4.0)' },
+      // Ergs (sand seas) from OpenStreetMap and hamadas (stony plateaus) from Natural Earth: docs/map/build_deserts.py.
+      deserts: { type: "geojson", data: "/map/deserts.geojson" },
       // Elevation from the free AWS Terrain Tiles, drawn as soft relief shading for the mountains.
       dem: {
         type: "raster-dem", encoding: "terrarium", tileSize: 256, maxzoom: 12,
@@ -323,7 +325,7 @@
       { id: "biomes", type: "fill", source: "biomes", paint: {
         "fill-antialias": false,
         "fill-color": ["match", ["get", "c"],
-          "desert", "#efd690",   // Sahara, Arabia, Thar, Taklamakan...
+          "desert", "#ead39c",   // reg: the gravel plains that make up most of the Sahara, Arabia, Thar...
           "salt", "#eee6cf",     // salt flats: Saharan chotts, Rann of Kutch
           "grass", "#ddca8a",    // steppe and savanna
           "med", "#cfc488",      // Mediterranean scrub and woodland
@@ -334,6 +336,16 @@
           "wet", "#8eb468",      // river deltas, floodplains and mangroves: Nile, Inner Niger, Sudd, Iraqi marshes
           "ice", "#f1ecdf",
           "#e3c98f"] } },
+      // Inside the deserts: golden dune seas (ergs) and brown stony plateaus and massifs (hamadas). The reg left
+      // between them is the plain desert colour: the firm ground caravans crossed and people lived on.
+      { id: "hamada", type: "fill", source: "deserts", filter: ["==", ["get", "c"], "hamada"],
+        paint: { "fill-color": "#cfae7e", "fill-opacity": 0.6, "fill-antialias": false } },
+      { id: "hamada-stones", type: "fill", source: "deserts", filter: ["==", ["get", "c"], "hamada"],
+        paint: { "fill-pattern": "stones", "fill-opacity": ["interpolate", ["linear"], ["zoom"], 3, 0.4, 6, 0.8] } },
+      { id: "erg", type: "fill", source: "deserts", filter: ["==", ["get", "c"], "erg"],
+        paint: { "fill-color": "#f2c96b", "fill-antialias": false } },
+      { id: "erg-dunes", type: "fill", source: "deserts", filter: ["==", ["get", "c"], "erg"],
+        paint: { "fill-pattern": "dunes", "fill-opacity": ["interpolate", ["linear"], ["zoom"], 3, 0.45, 6, 0.9] } },
       { id: "ice", type: "fill", source: "osm", "source-layer": "landcover", filter: ["==", ["get", "class"], "ice"],
         paint: { "fill-color": "#f3ead4", "fill-opacity": 0.9 } },
       { id: "relief", type: "hillshade", source: "dem",
@@ -355,6 +367,27 @@
     renderWorldCopies: false,
     attributionControl: { compact: true },
     hash: true,                                 // the view is kept in the address, so a zoomed view can be shared
+  });
+  // Hand-drawn fill patterns: little crescent dunes for the ergs, scattered stones for the hamadas.
+  const PATTERNS = {
+    dunes(g) {
+      g.strokeStyle = "rgba(150, 95, 30, 0.55)"; g.lineWidth = 1.1; g.lineCap = "round";
+      for (const [x, y] of [[5, 6], [18, 3], [12, 15], [25, 18], [3, 23], [17, 28]]) {
+        g.beginPath(); g.arc(x, y + 3, 3.2, Math.PI * 1.15, Math.PI * 1.85); g.stroke();
+      }
+    },
+    stones(g) {
+      g.fillStyle = "rgba(95, 70, 40, 0.5)";
+      for (const [x, y, r] of [[4, 5, 0.9], [14, 2, 0.7], [23, 8, 1], [9, 14, 0.7], [19, 19, 0.9], [28, 24, 0.7], [5, 25, 1], [14, 29, 0.7]]) {
+        g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+      }
+    },
+  };
+  map.on("styleimagemissing", (e) => {
+    if (!PATTERNS[e.id]) return;
+    const c = document.createElement("canvas"); c.width = c.height = 32;
+    const g = c.getContext("2d"); PATTERNS[e.id](g);
+    map.addImage(e.id, g.getImageData(0, 0, 32, 32));
   });
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
   map.dragRotate.disable();
