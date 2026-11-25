@@ -324,6 +324,10 @@
                 attribution: '<a href="https://ecoregions.appspot.com">RESOLVE Ecoregions</a> (CC-BY 4.0)' },
       // Ergs (sand seas) from OpenStreetMap and hamadas (stony plateaus) from Natural Earth: docs/map/build_deserts.py.
       deserts: { type: "geojson", data: "/map/deserts.geojson" },
+      // Roads of the classical Arabic geographers (9th-10th c.), from the al-Ṯurayyā Gazetteer after Cornu's Atlas:
+      // docs/map/build_routes.py.
+      routes: { type: "geojson", data: "/map/routes.geojson",
+                attribution: '<a href="https://althurayya.github.io">al-Ṯurayyā</a> (CC BY 4.0)' },
       // Elevation from the free AWS Terrain Tiles, drawn as soft relief shading for the mountains.
       dem: {
         type: "raster-dem", encoding: "terrarium", tileSize: 256, maxzoom: 12,
@@ -369,6 +373,11 @@
         paint: { "fill-color": "#9dbad0", "fill-antialias": false } },
       { id: "rivers", type: "line", source: "osm", "source-layer": "waterway", filter: ["==", ["get", "class"], "river"],
         paint: { "line-color": "#7e9fb8", "line-width": ["interpolate", ["linear"], ["zoom"], 3, 0.4, 8, 1.6] } },
+      // Historic roads: a dashed ink line, faint when zoomed out so it doesn't net over the whole map.
+      { id: "routes", type: "line", source: "routes", layout: { "line-cap": "round" },
+        paint: { "line-color": "#6b3a1c", "line-dasharray": [2, 1.6],
+                 "line-opacity": ["interpolate", ["linear"], ["zoom"], 2, 0.35, 5, 0.7],
+                 "line-width": ["interpolate", ["linear"], ["zoom"], 2, 0.6, 5, 1.1, 8, 1.8] } },
     ],
   };
 
