@@ -10,29 +10,136 @@
 <link rel="apple-touch-icon" href="/apple-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap">
-<link rel="preload" as="image" href="/map/muslim-world-map.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Silkscreen&display=swap">
+<!-- MapLibre: free, open-source map renderer (no API key). Pinned so an update can't change the page. -->
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css">
+<script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
 <style>
-  * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; background: #2b2118; }
-  body { display: grid; place-items: center; overflow: hidden; font-family: "Silkscreen", monospace; }
+  :root { --ink: #3b2a17; --paper: #efe1bf; }
+  html, body { margin: 0; height: 100%; background: var(--paper); }
+  #map { position: fixed; inset: 0; background: #9dbad0; }
 
-  /* The map keeps its 1376×768 shape and fits the window. */
-  .map { position: relative; width: min(100vw, calc(100vh * 1376 / 768)); aspect-ratio: 1376 / 768; }
-  .map img { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; }
+  /* Old paper over the whole map: fine grain, faint foxing and darkened edges. It ignores the pointer. */
+  .paper { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+  .paper::before {
+    content: ""; position: absolute; inset: 0; mix-blend-mode: multiply; opacity: .55;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .22 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .paper::after {
+    content: ""; position: absolute; inset: 0; mix-blend-mode: multiply;
+    background:
+      radial-gradient(ellipse at 22% 30%, rgba(150, 110, 50, .10), transparent 40%),
+      radial-gradient(ellipse at 78% 70%, rgba(150, 110, 50, .08), transparent 45%),
+      radial-gradient(ellipse at center, transparent 55%, rgba(90, 60, 25, .45) 100%);
+  }
+
+  /* City pins: an ink dot with a name in an engraved-looking serif. Names show once zoomed in, or on hover. */
+  .city { display: flex; flex-direction: column; align-items: center; cursor: default; }
+  .city .dot {
+    width: 8px; height: 8px; border-radius: 50%; background: #7a2418;
+    border: 1.5px solid var(--paper); box-shadow: 0 0 0 1px rgba(59, 42, 23, .6);
+  }
+  .city .name {
+    margin-top: 2px; font: 15px/1 "IM Fell English", Georgia, serif; color: var(--ink); white-space: nowrap;
+    text-shadow: 0 0 3px var(--paper), 0 0 3px var(--paper), 0 0 6px var(--paper);
+    opacity: 0; transition: opacity .2s ease;
+  }
+  .names .city .name, .city:hover .name { opacity: 1; }
+  .city:hover { z-index: 1; }
 
   .back {
-    position: fixed; top: 14px; left: 16px; z-index: 2; font-size: 13px;
-    color: rgba(245, 222, 185, .92); text-decoration: none; text-shadow: 0 1px 2px rgba(0, 0, 0, .6);
+    position: fixed; top: 14px; left: 16px; z-index: 2; font: 13px "Silkscreen", monospace;
+    color: var(--ink); text-decoration: none; text-shadow: 0 0 4px var(--paper), 0 0 4px var(--paper);
   }
   .back:hover { text-decoration: underline; }
+  .maplibregl-ctrl-attrib { background: rgba(239, 225, 191, .8) !important; font: 11px Georgia, serif; }
+  .maplibregl-ctrl-group { background: var(--paper); }
 </style>
 </head>
 <body>
 <a class="back" href="/">← Home</a>
-<main class="map">
-  <img src="/map/muslim-world-map.jpg" width="1376" height="768"
-       alt="A hand-painted vintage map from Iberia and Africa across Arabia, Persia and India to the Indonesian archipelago">
-</main>
+<div id="map" role="region" aria-label="Map of the Muslim world, from Iberia to the Indonesian archipelago"></div>
+<div class="paper"></div>
+<script>
+  // To add a city: its name and [longitude, latitude] (from Wikipedia or any map; note the order).
+  const CITIES = [
+    ["Cordoba", [-4.7794, 37.8882]],
+    ["Granada", [-3.5986, 37.1773]],
+    ["Fez", [-5.0078, 34.0181]],
+    ["Kairouan", [10.0963, 35.6781]],
+    ["Timbuktu", [-3.0026, 16.7666]],
+    ["Cairo", [31.2357, 30.0444]],
+    ["Jerusalem", [35.2354, 31.778]],
+    ["Damascus", [36.2765, 33.5138]],
+    ["Istanbul", [28.9784, 41.0082]],
+    ["Madinah", [39.6111, 24.4672]],
+    ["Makkah", [39.8262, 21.4225]],
+    ["Baghdad", [44.3661, 33.3152]],
+    ["Isfahan", [51.668, 32.6546]],
+    ["Bukhara", [64.4286, 39.7747]],
+    ["Samarkand", [66.9597, 39.6542]],
+    ["Delhi", [77.241, 28.6562]],
+    ["Banda Aceh", [95.3238, 5.5483]],
+  ];
+
+  // Colours taken from the Stitch painting: ochre land, paler sand in the deserts, soft cerulean seas.
+  const style = {
+    version: 8,
+    sources: {
+      // OpenStreetMap data, served free by OpenFreeMap (no key). Only land cover and water are drawn: no labels, roads or borders.
+      osm: { type: "vector", url: "https://tiles.openfreemap.org/planet" },
+      // Elevation from the free AWS Terrain Tiles, drawn as soft relief shading for the mountains.
+      dem: {
+        type: "raster-dem", encoding: "terrarium", tileSize: 256, maxzoom: 12,
+        tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],
+        attribution: '<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles</a>',
+      },
+    },
+    layers: [
+      { id: "land", type: "background", paint: { "background-color": "#e3c98f" } },
+      { id: "sand", type: "fill", source: "osm", "source-layer": "landcover", filter: ["==", ["get", "class"], "sand"],
+        paint: { "fill-color": "#efdcae", "fill-opacity": 0.8, "fill-antialias": false } },
+      { id: "green", type: "fill", source: "osm", "source-layer": "landcover",
+        filter: ["in", ["get", "class"], ["literal", ["wood", "forest", "grass", "farmland"]]],
+        paint: { "fill-color": "#cdb377", "fill-opacity": 0.45, "fill-antialias": false } },
+      { id: "ice", type: "fill", source: "osm", "source-layer": "landcover", filter: ["==", ["get", "class"], "ice"],
+        paint: { "fill-color": "#f3ead4", "fill-opacity": 0.9 } },
+      { id: "relief", type: "hillshade", source: "dem",
+        paint: { "hillshade-exaggeration": 0.45, "hillshade-shadow-color": "#5b4125",
+                 "hillshade-highlight-color": "#fbf1d6", "hillshade-accent-color": "#7a5a34" } },
+      { id: "water", type: "fill", source: "osm", "source-layer": "water",
+        paint: { "fill-color": "#9dbad0", "fill-antialias": false } },
+      { id: "rivers", type: "line", source: "osm", "source-layer": "waterway", filter: ["==", ["get", "class"], "river"],
+        paint: { "line-color": "#7e9fb8", "line-width": ["interpolate", ["linear"], ["zoom"], 3, 0.4, 8, 1.6] } },
+    ],
+  };
+
+  const map = new maplibregl.Map({
+    container: "map", style,
+    bounds: [[-18, -11], [142, 47]],            // Morocco and Iberia to the Indonesian archipelago
+    fitBoundsOptions: { padding: 20 },
+    minZoom: 1.5, maxZoom: 9,
+    renderWorldCopies: false,
+    attributionControl: { compact: true },
+  });
+  map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+  map.dragRotate.disable();
+  map.touchZoomRotate.disableRotation();
+
+  for (const [name, lngLat] of CITIES) {
+    const el = document.createElement("div");
+    el.className = "city";
+    el.innerHTML = `<span class="dot"></span><span class="name"></span>`;
+    el.querySelector(".name").textContent = name;
+    el.title = name;
+    // anchored at the dot's centre (half its 8px + border), so the dot sits exactly on the city
+    new maplibregl.Marker({ element: el, anchor: "top", offset: [0, -5.5] }).setLngLat(lngLat).addTo(map);
+  }
+
+  // Names are always shown once zoomed in far enough that they stop overlapping.
+  const showNames = () => document.body.classList.toggle("names", map.getZoom() >= 3.6);
+  map.on("zoom", showNames);
+  showNames();
+</script>
 </body>
 </html>
