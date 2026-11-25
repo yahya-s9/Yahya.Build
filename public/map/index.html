@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map · Yahya Builds</title>
+<meta name="description" content="A map of the Muslim world, with pins for the rooms of the library.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/icon.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap">
+<link rel="preload" as="image" href="/map/muslim-world-map.jpg">
+<style>
+  :root { --ink: #3a2a16; --paper: #efe2c4; --pin: #1f4f9a; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #2b2118; }
+  body { display: grid; place-items: center; overflow: hidden; font-family: "Silkscreen", monospace; }
+
+  /* The map keeps its 1376×768 shape and fits the window; pins are placed in % of the image. */
+  .map { position: relative; width: min(100vw, calc(100vh * 1376 / 768)); aspect-ratio: 1376 / 768; }
+  .map img { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; }
+
+  .pin { position: absolute; transform: translate(-50%, -100%); text-decoration: none; color: var(--ink); }
+  .pin .dot {
+    display: block; width: 18px; height: 18px; margin: 0 auto;
+    border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+    background: var(--pin); border: 2px solid var(--paper);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .35);
+    transition: transform .15s ease;
+  }
+  .pin .name {
+    position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%);
+    white-space: nowrap; font-size: 12px; line-height: 1.3; text-align: center;
+    background: rgba(239, 226, 196, .94); border: 1px solid rgba(58, 42, 22, .4); padding: 4px 8px;
+    opacity: 0; pointer-events: none; transition: opacity .15s ease;
+  }
+  .pin .name small { display: block; font-size: 9px; opacity: .75; }
+  .pin:hover .dot, .pin:focus-visible .dot { transform: rotate(-45deg) scale(1.25); }
+  .pin:hover .name, .pin:focus-visible .name { opacity: 1; }
+  .pin:focus-visible { outline: none; }
+  @media (hover: none) { .pin .name { opacity: 1; font-size: 9px; } .pin .name small { display: none; } }
+
+  .back {
+    position: fixed; top: 14px; left: 16px; z-index: 2; font-size: 13px;
+    color: rgba(245, 222, 185, .92); text-decoration: none; text-shadow: 0 1px 2px rgba(0, 0, 0, .6);
+  }
+  .back:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<a class="back" href="/">← Home</a>
+<main class="map">
+  <img src="/map/muslim-world-map.jpg" width="1376" height="768"
+       alt="A hand-painted vintage map from Iberia and Africa across Arabia, Persia and India to the Indonesian archipelago">
+  <!-- To add a pin: x and y are % of the image's width and height, measured to the pin's tip. -->
+  <a class="pin" href="/library#cordoba" style="left: 12.2%; top: 24.1%">
+    <span class="name">Cordoba<small>Library of Cordoba</small></span><span class="dot"></span>
+  </a>
+  <a class="pin" href="/library#house-of-wisdom" style="left: 40.8%; top: 30.2%">
+    <span class="name">Baghdad<small>House of Wisdom</small></span><span class="dot"></span>
+  </a>
+  <a class="pin" href="/library#quran-hall" style="left: 39.8%; top: 45.8%">
+    <span class="name">Makkah<small>Quran Hall</small></span><span class="dot"></span>
+  </a>
+</main>
+</body>
+</html>

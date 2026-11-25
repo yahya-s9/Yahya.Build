@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [new URL("https://d112y698adiu2z.cloudfront.net/photos/production/software_thumbnail_photos/**")],
   },
   // The 3D library, the prayer-cycle homepage and the projects grid are plain pages built outside
-  // Next, kept in public/library, public/prayer and public/projects. The bookshelf lives at /bookshelf.
+  // Next, kept in public/library, public/prayer, public/projects and public/map. The bookshelf lives at /bookshelf.
   // yahya.build/cordoba opens the library at the Library of Cordoba.
   async redirects() {
     return [{ source: "/cordoba", destination: "/library#cordoba", permanent: false }];
@@ -16,6 +16,7 @@ const nextConfig: NextConfig = {
       { source: "/", destination: "/prayer/index.html" },
       { source: "/library", destination: "/library/index.html" },
       { source: "/projects", destination: "/projects/index.html" },
+      { source: "/map", destination: "/map/index.html" },
     ];
   },
 };
