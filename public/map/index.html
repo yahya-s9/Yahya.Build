@@ -33,18 +33,23 @@
       radial-gradient(ellipse at center, transparent 55%, rgba(90, 60, 25, .45) 100%);
   }
 
-  /* City pins: an ink dot with a name in an engraved-looking serif. Names show once zoomed in, or on hover. */
-  .city { display: flex; flex-direction: column; align-items: center; cursor: default; }
+  /* City pins: an ink dot with a name in an engraved-looking serif. Names that would overlap a more important one are hidden until you zoom in (or hover). */
+  .city { width: 11px; height: 11px; cursor: default; }  /* MapLibre positions it absolutely, which the name is placed against */
   .city .dot {
-    width: 8px; height: 8px; border-radius: 50%; background: #7a2418;
+    position: absolute; inset: 0; box-sizing: border-box; border-radius: 50%; background: #7a2418;
     border: 1.5px solid var(--paper); box-shadow: 0 0 0 1px rgba(59, 42, 23, .6);
   }
   .city .name {
-    margin-top: 2px; font: 15px/1 "IM Fell English", Georgia, serif; color: var(--ink); white-space: nowrap;
+    position: absolute; font: 15px/1 "IM Fell English", Georgia, serif; color: var(--ink); white-space: nowrap;
     text-shadow: 0 0 3px var(--paper), 0 0 3px var(--paper), 0 0 6px var(--paper);
-    opacity: 0; transition: opacity .2s ease;
+    opacity: 0; transition: opacity .2s ease; pointer-events: none;
   }
-  .names .city .name, .city:hover .name { opacity: 1; }
+  /* where the name sits around its dot: below, right, left or above (chosen in the script) */
+  .city.b .name { top: calc(100% + 2px); left: 50%; transform: translateX(-50%); }
+  .city.r .name { left: calc(100% + 4px); top: 50%; transform: translateY(-50%); }
+  .city.l .name { right: calc(100% + 4px); top: 50%; transform: translateY(-50%); }
+  .city.t .name { bottom: calc(100% + 2px); left: 50%; transform: translateX(-50%); }
+  .city.named .name, .city:hover .name { opacity: 1; }
   .city:hover { z-index: 1; }
 
   .back {
@@ -62,24 +67,69 @@
 <div class="paper"></div>
 <script>
   // To add a city: its name and [longitude, latitude] (from Wikipedia or any map; note the order).
+  // 50 historic cities of the Muslim world, west to east. A curated list, not a ranking.
   const CITIES = [
+    // al-Andalus and the Maghrib
     ["Cordoba", [-4.7794, 37.8882]],
+    ["Seville", [-5.9845, 37.3891]],
     ["Granada", [-3.5986, 37.1773]],
+    ["Toledo", [-4.0273, 39.8628]],
     ["Fez", [-5.0078, 34.0181]],
+    ["Marrakesh", [-7.9811, 31.6295]],
     ["Kairouan", [10.0963, 35.6781]],
+    ["Tunis", [10.1815, 36.8065]],
+    // West Africa
+    ["Chinguetti", [-12.364, 20.4634]],
     ["Timbuktu", [-3.0026, 16.7666]],
+    ["Djenné", [-4.5532, 13.9061]],
+    ["Kano", [8.592, 12.0022]],
+    // Egypt and East Africa
     ["Cairo", [31.2357, 30.0444]],
+    ["Alexandria", [29.9187, 31.2001]],
+    ["Harar", [42.1227, 9.3126]],
+    ["Zanzibar", [39.199, -6.1659]],
+    // Arabia
+    ["Makkah", [39.8262, 21.4225]],
+    ["Madinah", [39.6111, 24.4672]],
+    ["Sanaa", [44.191, 15.3694]],
+    // the Levant
     ["Jerusalem", [35.2354, 31.778]],
     ["Damascus", [36.2765, 33.5138]],
-    ["Istanbul", [28.9784, 41.0082]],
-    ["Madinah", [39.6111, 24.4672]],
-    ["Makkah", [39.8262, 21.4225]],
+    ["Aleppo", [37.1343, 36.2021]],
+    // Iraq
     ["Baghdad", [44.3661, 33.3152]],
+    ["Kufa", [44.4033, 32.0347]],
+    ["Karbala", [44.0249, 32.616]],
+    ["Basra", [47.7804, 30.5085]],
+    ["Samarra", [43.8857, 34.1959]],
+    // Anatolia, the Balkans and the Volga
+    ["Istanbul", [28.9784, 41.0082]],
+    ["Bursa", [29.061, 40.1885]],
+    ["Konya", [32.4932, 37.8746]],
+    ["Sarajevo", [18.4131, 43.8563]],
+    ["Kazan", [49.1088, 55.7963]],
+    // Persia
     ["Isfahan", [51.668, 32.6546]],
+    ["Shiraz", [52.5837, 29.5918]],
+    ["Tabriz", [46.2919, 38.08]],
+    ["Nishapur", [58.7958, 36.2133]],
+    ["Mashhad", [59.6168, 36.2605]],
+    // Khurasan and Central Asia
+    ["Merv", [62.1923, 37.6623]],
+    ["Herat", [62.204, 34.3529]],
+    ["Balkh", [66.8978, 36.7581]],
+    ["Ghazni", [68.4269, 33.5536]],
     ["Bukhara", [64.4286, 39.7747]],
     ["Samarkand", [66.9597, 39.6542]],
+    ["Kashgar", [75.9898, 39.4704]],
+    // South Asia
+    ["Lahore", [74.3436, 31.5497]],
     ["Delhi", [77.241, 28.6562]],
+    ["Agra", [78.0081, 27.1767]],
+    // Southeast Asia
     ["Banda Aceh", [95.3238, 5.5483]],
+    ["Malacca", [102.2501, 2.1896]],
+    ["Demak", [110.6396, -6.8909]],
   ];
 
   // Colours taken from the Stitch painting: ochre land, paler sand in the deserts, soft cerulean seas.
@@ -121,25 +171,61 @@
     minZoom: 1.5, maxZoom: 9,
     renderWorldCopies: false,
     attributionControl: { compact: true },
+    hash: true,                                 // the view is kept in the address, so a zoomed view can be shared
   });
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
   map.dragRotate.disable();
   map.touchZoomRotate.disableRotation();
 
-  for (const [name, lngLat] of CITIES) {
+  // When names would overlap, these keep theirs first; the rest follow in list order.
+  const FIRST = ["Makkah", "Madinah", "Jerusalem", "Cairo", "Baghdad", "Damascus", "Istanbul", "Cordoba",
+                 "Isfahan", "Samarkand", "Delhi", "Fez", "Kairouan", "Timbuktu"];
+  const rank = (name) => (FIRST.includes(name) ? FIRST.indexOf(name) : FIRST.length + CITIES.findIndex((c) => c[0] === name));
+
+  const pins = CITIES.map(([name, lngLat]) => {
     const el = document.createElement("div");
-    el.className = "city";
+    el.className = "city b";
     el.innerHTML = `<span class="dot"></span><span class="name"></span>`;
     el.querySelector(".name").textContent = name;
     el.title = name;
-    // anchored at the dot's centre (half its 8px + border), so the dot sits exactly on the city
-    new maplibregl.Marker({ element: el, anchor: "top", offset: [0, -5.5] }).setLngLat(lngLat).addTo(map);
-  }
+    new maplibregl.Marker({ element: el, anchor: "center" }).setLngLat(lngLat).addTo(map);  // the dot's centre is the city
+    return { name, el, label: el.querySelector(".name") };
+  }).sort((a, b) => rank(a.name) - rank(b.name));
 
-  // Names are always shown once zoomed in far enough that they stop overlapping.
-  const showNames = () => document.body.classList.toggle("names", map.getZoom() >= 3.6);
-  map.on("zoom", showNames);
-  showNames();
+  // Each name tries below, right, left, then above its dot, and takes the first spot that covers no dot and
+  // no name already placed. Important cities go first, so they keep their names; the rest wait for more zoom.
+  const overlaps = (a, b) => a.x1 < b.x2 && b.x1 < a.x2 && a.y1 < b.y2 && b.y1 < a.y2;
+  function placeNames() {
+    const view = map.getContainer().getBoundingClientRect();
+    const dots = pins.map((p) => {
+      const r = p.el.getBoundingClientRect();
+      return { x1: r.left - 2, y1: r.top - 2, x2: r.right + 2, y2: r.bottom + 2, cx: (r.left + r.right) / 2, cy: (r.top + r.bottom) / 2 };
+    });
+    const placed = [];
+    pins.forEach((p, i) => {
+      const d = dots[i], w = p.w ??= p.label.offsetWidth, h = p.h ??= p.label.offsetHeight;
+      const spots = {
+        b: { x1: d.cx - w / 2, y1: d.y2, x2: d.cx + w / 2, y2: d.y2 + h },
+        r: { x1: d.x2 + 2, y1: d.cy - h / 2, x2: d.x2 + 2 + w, y2: d.cy + h / 2 },
+        l: { x1: d.x1 - 2 - w, y1: d.cy - h / 2, x2: d.x1 - 2, y2: d.cy + h / 2 },
+        t: { x1: d.cx - w / 2, y1: d.y1 - h, x2: d.cx + w / 2, y2: d.y1 },
+      };
+      const onScreen = d.cx > view.left && d.cx < view.right && d.cy > view.top && d.cy < view.bottom;
+      const pick = onScreen && Object.keys(spots).find((k) =>
+        !dots.some((o, j) => j !== i && overlaps(spots[k], o)) && !placed.some((o) => overlaps(spots[k], o)));
+      p.el.classList.toggle("named", !!pick);
+      if (pick) {
+        p.el.classList.remove("b", "r", "l", "t");
+        p.el.classList.add(pick);
+        placed.push(spots[pick]);
+      }
+    });
+  }
+  let queued = false;
+  const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; placeNames(); }); } };
+  map.on("move", schedule);
+  map.on("load", placeNames);
+  document.fonts.ready.then(() => { pins.forEach((p) => { p.w = p.h = undefined; }); placeNames(); });  // measure names in the map font
 </script>
 </body>
 </html>
