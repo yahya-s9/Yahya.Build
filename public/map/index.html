@@ -211,8 +211,10 @@
         tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],
         attribution: '<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles</a>',
       },
-      // Everywhere under Muslim rule at some point from 700 to 1914: the merged borders of 147 Muslim-ruled
+      // Everywhere under Muslim rule at some point from 700 to 1914 (plus states that data lacks, see build_muslim_lived.py): the merged borders of 147 Muslim-ruled
       // states from the historical-basemaps snapshots (see muslim-rule.geojson; rebuilt by docs/map/build_muslim_rule.py).
+      // Long-established Muslim communities that no Muslim state ruled (Natural Earth provinces; docs/map/build_muslim_lived.py).
+      lived: { type: "geojson", data: "/map/muslim-lived.geojson", attribution: "Natural Earth" },
       rule: {
         type: "geojson", data: "/map/muslim-rule.geojson",
         attribution: 'Historical borders: <a href="https://github.com/aourednik/historical-basemaps">historical-basemaps</a> (GPL-3.0)',
@@ -231,6 +233,10 @@
         paint: { "hillshade-exaggeration": 0.45, "hillshade-shadow-color": "#5b4125",
                  "hillshade-highlight-color": "#fbf1d6", "hillshade-accent-color": "#7a5a34" } },
       // drawn under the water, so the seas trim it to the real coastline
+      { id: "lived", type: "fill", source: "lived", paint: { "fill-color": "#a3c86f", "fill-opacity": 0.42 } },
+      { id: "lived-edge", type: "line", source: "lived",
+        paint: { "line-color": "#6a8f45", "line-opacity": 0.55, "line-dasharray": [3, 2],
+                 "line-width": ["interpolate", ["linear"], ["zoom"], 2, 0.5, 7, 1.2] } },
       { id: "rule", type: "fill", source: "rule", paint: { "fill-color": "#4f7a32", "fill-opacity": 0.32 } },
       { id: "rule-edge", type: "line", source: "rule",
         paint: { "line-color": "#3f6426", "line-opacity": 0.7, "line-width": ["interpolate", ["linear"], ["zoom"], 2, 0.6, 7, 1.6] } },

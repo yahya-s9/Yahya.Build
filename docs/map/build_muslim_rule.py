@@ -1,4 +1,5 @@
 # Union of every Muslim-ruled polity across the historical-basemaps snapshots, simplified for the web.
+# Then run build_muslim_lived.py, which adds the states this data lacks.
 # Usage: python3 build_muslim_rule.py <folder of historical-basemaps world_*.geojson for 700-1914> muslim_polities.txt ../../public/map/muslim-rule.geojson  (needs shapely)
 import json, os, sys
 from shapely.geometry import shape, mapping
