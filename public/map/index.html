@@ -211,6 +211,12 @@
         tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],
         attribution: '<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles</a>',
       },
+      // Everywhere under Muslim rule at some point from 700 to 1914: the merged borders of 147 Muslim-ruled
+      // states from the historical-basemaps snapshots (see muslim-rule.geojson; rebuilt by docs/map/build_muslim_rule.py).
+      rule: {
+        type: "geojson", data: "/map/muslim-rule.geojson",
+        attribution: 'Historical borders: <a href="https://github.com/aourednik/historical-basemaps">historical-basemaps</a> (GPL-3.0)',
+      },
     },
     layers: [
       { id: "land", type: "background", paint: { "background-color": "#e3c98f" } },
@@ -224,6 +230,10 @@
       { id: "relief", type: "hillshade", source: "dem",
         paint: { "hillshade-exaggeration": 0.45, "hillshade-shadow-color": "#5b4125",
                  "hillshade-highlight-color": "#fbf1d6", "hillshade-accent-color": "#7a5a34" } },
+      // drawn under the water, so the seas trim it to the real coastline
+      { id: "rule", type: "fill", source: "rule", paint: { "fill-color": "#4f7a32", "fill-opacity": 0.32 } },
+      { id: "rule-edge", type: "line", source: "rule",
+        paint: { "line-color": "#3f6426", "line-opacity": 0.7, "line-width": ["interpolate", ["linear"], ["zoom"], 2, 0.6, 7, 1.6] } },
       { id: "water", type: "fill", source: "osm", "source-layer": "water",
         paint: { "fill-color": "#9dbad0", "fill-antialias": false } },
       { id: "rivers", type: "line", source: "osm", "source-layer": "waterway", filter: ["==", ["get", "class"], "river"],
