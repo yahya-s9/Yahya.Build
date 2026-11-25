@@ -26,7 +26,7 @@ def osm_polys(el):
     return [outer.difference(inner).buffer(0)] if not outer.is_empty else []
 
 def tidy(g, tol, min_area):
-    g = set_precision(g.simplify(tol, preserve_topology=True), 0.005)
+    g = set_precision(g.simplify(tol, preserve_topology=True), 0.002)
     return MultiPolygon([p for p in getattr(g, "geoms", [g]) if p.geom_type == "Polygon" and p.area > min_area])
 
 osm, ne, out = sys.argv[1:4]
@@ -35,7 +35,11 @@ ergs = [p for p in ergs if p.area > 0.01]              # dune fields of at least
 hamadas = [shape(f["geometry"]).buffer(0) for f in json.load(open(ne, encoding="utf-8"))["features"]
            if f["properties"]["NAME"] in HAMADA]
 assert len(hamadas) == len(HAMADA), "a Natural Earth name is missing"
-erg = tidy(unary_union(ergs).buffer(0.01).buffer(-0.01), 0.015, 0.01)
+# Smooth the dune-field outlines: close small gaps between dune lines, then shave off thin fingers and spikes,
+# so each erg reads as one rounded mass at atlas scale.
+erg = unary_union(ergs).buffer(0.08).buffer(-0.08)
+erg = erg.buffer(-0.06).buffer(0.06)
+erg = tidy(erg, 0.01, 0.03)
 hamada = tidy(unary_union(hamadas).difference(erg), 0.02, 0.02)
 json.dump({"type": "FeatureCollection",
            "license": "Ergs: © OpenStreetMap contributors (ODbL). Hamadas: Natural Earth (public domain).",
