@@ -382,13 +382,13 @@
       // Inside the deserts: golden dune seas (ergs) and brown stony plateaus and massifs (hamadas). The reg left
       // between them is the plain desert colour: the firm ground caravans crossed and people lived on.
       { id: "hamada", type: "fill", source: "deserts", filter: ["==", ["get", "c"], "hamada"],
-        paint: { "fill-color": "#cfae7e", "fill-opacity": 0.6, "fill-antialias": false } },
-      { id: "hamada-stones", type: "fill", source: "deserts", filter: ["==", ["get", "c"], "hamada"],
-        paint: { "fill-pattern": "stones", "fill-opacity": ["interpolate", ["linear"], ["zoom"], 3, 0.4, 6, 0.8] } },
+        paint: { "fill-color": "#c4a57a", "fill-opacity": 0.12, "fill-antialias": false } },   // 6 stacked copies: soft edge
+      { id: "hamada-stones", type: "fill", source: "deserts", filter: ["all", ["==", ["get", "c"], "hamada"], ["==", ["get", "k"], 2]],
+        paint: { "fill-pattern": "stones", "fill-opacity": ["interpolate", ["linear"], ["zoom"], 3, 0.2, 6, 0.4] } },
       { id: "erg", type: "fill", source: "deserts", filter: ["==", ["get", "c"], "erg"],
-        paint: { "fill-color": "#f2c96b", "fill-antialias": false } },
-      { id: "erg-dunes", type: "fill", source: "deserts", filter: ["==", ["get", "c"], "erg"],
-        paint: { "fill-pattern": "dunes", "fill-opacity": ["interpolate", ["linear"], ["zoom"], 3, 0.45, 6, 0.9] } },
+        paint: { "fill-color": "#edc97a", "fill-opacity": 0.18, "fill-antialias": false } },
+      { id: "erg-dunes", type: "fill", source: "deserts", filter: ["all", ["==", ["get", "c"], "erg"], ["==", ["get", "k"], 2]],
+        paint: { "fill-pattern": "dunes", "fill-opacity": ["interpolate", ["linear"], ["zoom"], 3, 0.25, 6, 0.5] } },
       { id: "ice", type: "fill", source: "osm", "source-layer": "landcover", filter: ["==", ["get", "class"], "ice"],
         paint: { "fill-color": "#f3ead4", "fill-opacity": 0.9 } },
       { id: "relief", type: "hillshade", source: "dem",

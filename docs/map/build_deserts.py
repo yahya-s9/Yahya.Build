@@ -41,9 +41,17 @@ erg = unary_union(ergs).buffer(0.08).buffer(-0.08)
 erg = erg.buffer(-0.06).buffer(0.06)
 erg = tidy(erg, 0.01, 0.03)
 hamada = tidy(unary_union(hamadas).difference(erg), 0.02, 0.02)
+# Feathered edges: each class is written as the full shape (k=0) plus copies shrunk inward (k=1..5). Drawn stacked
+# at low opacity, the colour builds up from the edge to the middle instead of starting with a hard line.
+INSET = {1: 0.04, 2: 0.09, 3: 0.15, 4: 0.22, 5: 0.3}   # degrees
+features = []
+for c, g in (("hamada", hamada), ("erg", erg)):
+    features.append({"type": "Feature", "properties": {"c": c, "k": 0}, "geometry": mapping(g)})
+    for k, d in INSET.items():
+        features.append({"type": "Feature", "properties": {"c": c, "k": k},
+                         "geometry": mapping(tidy(g.buffer(-d).buffer(0.02), 0.01, 0.005))})
 json.dump({"type": "FeatureCollection",
            "license": "Ergs: © OpenStreetMap contributors (ODbL). Hamadas: Natural Earth (public domain).",
-           "features": [{"type": "Feature", "properties": {"c": "hamada"}, "geometry": mapping(hamada)},
-                        {"type": "Feature", "properties": {"c": "erg"}, "geometry": mapping(erg)}]},
+           "features": features},
           open(out, "w"), separators=(",", ":"))
 print("erg polygons:", len(erg.geoms), "| hamada polygons:", len(hamada.geoms))
