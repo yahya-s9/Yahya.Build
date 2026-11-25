@@ -62,6 +62,9 @@
   .land-name.reg { color: #6e6250; letter-spacing: .12em; }
   .land-name.hamada { color: #5b4125; font-style: normal; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; }
   .land-name.big { font-size: 18px; }
+  /* Highlands and mountain ranges: small spaced capitals in a dark umber, larger for the great ranges. */
+  .land-name.high { color: #5e4026; font-style: normal; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; }
+  .land-name.high.major { font-size: 12px; letter-spacing: .28em; }
   .land-name.hidden { opacity: 0 !important; }  /* MapLibre sets an inline opacity on markers */
 
   .route-popup .maplibregl-popup-content {
@@ -577,6 +580,17 @@
         paint: { "fill-pattern": "dunes", "fill-opacity": ["interpolate", ["linear"], ["zoom"], 3, 0.25, 6, 0.5] } },
       { id: "ice", type: "fill", source: "osm", "source-layer": "landcover", filter: ["==", ["get", "class"], "ice"],
         paint: { "fill-color": "#f3ead4", "fill-opacity": 0.9 } },
+      // Elevation tint: clear in the lowlands, then a soft umber that deepens with height, so high plateaus such as the
+      // Ethiopian Highlands (2,000-3,000 m) read darker than lower uplands such as the Guinea Highlands (about 1,000 m).
+      // The highest ground (Pamirs, Tibet, Himalaya) fades toward pale stone.
+      { id: "elevation", type: "color-relief", source: "dem", paint: {
+        "color-relief-color": ["interpolate", ["linear"], ["elevation"],
+          300, "rgba(150, 110, 62, 0)",
+          800, "rgba(150, 110, 62, 0.14)",
+          1500, "rgba(135, 95, 52, 0.3)",
+          2300, "rgba(115, 78, 44, 0.44)",
+          3500, "rgba(105, 78, 52, 0.48)",
+          5000, "rgba(225, 215, 196, 0.6)"] } },
       { id: "relief", type: "hillshade", source: "dem",
         paint: { "hillshade-exaggeration": 0.45, "hillshade-shadow-color": "#5b4125",
                  "hillshade-highlight-color": "#fbf1d6", "hillshade-accent-color": "#7a5a34" } },
@@ -658,6 +672,113 @@
     ["Rub‘ al-Khali", "erg", [50.5, 19.8], 3], ["An-Nafud", "erg", [41.2, 28.4], 3.5], ["ad-Dahna", "erg", [47.5, 25.6], 4.5],
     ["Wahiba Sands", "erg", [58.8, 21.6], 5], ["Registan", "erg", [64.3, 30.3], 4],
   ];
+  // Highlands and mountain ranges: [name, [lon, lat], zoom it appears from], from Natural Earth's named regions
+  // (docs/map/build_highlands.py prints this list). The great ranges show from the start, smaller ones as you zoom in.
+  const HIGHLANDS = [
+    ["Alps", [7.26, 45.89], 2.5],
+    ["Caucasus Mountains", [44.33, 42.72], 2.5],
+    ["Himalayas", [80.47, 30.54], 2.5],
+    ["Plateau of Tibet", [89.19, 33.41], 2.5],
+    ["Tian Shan", [78.76, 41.96], 2.5],
+    ["Annamite Range", [106.73, 16.12], 3],
+    ["Atlas Mountains", [-3.89, 32.8], 3],
+    ["Deccan Plateau", [76.96, 16.24], 3],
+    ["Ethiopian Highlands", [37.34, 10.9], 3],
+    ["Hindu Kush", [71.2, 35.84], 3],
+    ["Karakoram Range", [77.63, 35.52], 3],
+    ["Kunlun Mountains", [86.28, 36.4], 3],
+    ["Mongolian Plateau", [108.66, 46.28], 3],
+    ["Pamirs", [74.07, 38.29], 3],
+    ["Siwalik Hills", [82.96, 28.11], 3],
+    ["Zagros Mountains", [50.5, 31.46], 3],
+    ["Alborz", [53.86, 36.61], 4],
+    ["Altun Mountains", [89.42, 38.5], 4],
+    ["Apennines", [13.16, 42.58], 4],
+    ["Asir Mountains", [42.64, 18.94], 4],
+    ["Central Highlands", [107.73, 14.11], 4],
+    ["Crystal Mountains", [13.45, -3.82], 4],
+    ["Dabie Mountains", [115.16, 31.31], 4],
+    ["Eastern Ghats", [79.34, 15.96], 4],
+    ["Hejaz Mountains", [37.94, 25.75], 4],
+    ["High Atlas", [-6.02, 31.85], 4],
+    ["Katanga Plateau", [27.2, -10.66], 4],
+    ["Khorat Plateau", [102.57, 16.85], 4],
+    ["Mitumba Mountains", [28.84, -1.4], 4],
+    ["Nan Ling Mountains", [111.62, 24.59], 4],
+    ["Pyrenees", [0.75, 42.73], 4],
+    ["Qilian Mountains", [99.05, 38.02], 4],
+    ["Saharan Atlas", [1.68, 33.77], 4],
+    ["Shan Plateau", [96.58, 21.66], 4],
+    ["Vindhya Range", [77.18, 23.2], 4],
+    ["Western Ghats", [74.39, 15.81], 4],
+    ["Wuyi Mountains", [116.97, 26.78], 4],
+    ["Yungui Plateau", [102.72, 26.3], 4],
+    ["Adamawa Plateau", [11.75, 6.7], 4.5],
+    ["Alataw Mountains", [79.63, 45.13], 4.5],
+    ["Anti Atlas", [-7.55, 30.08], 4.5],
+    ["Arakan Yoma", [94.59, 19.21], 4.5],
+    ["Balkan Mountains", [25.01, 43.22], 4.5],
+    ["Borohoro Mountains", [83.68, 44.0], 4.5],
+    ["Cantabrian Mountains", [-4.67, 43.05], 4.5],
+    ["Chin Hills", [93.09, 22.63], 4.5],
+    ["Dalou Mountains", [106.01, 27.98], 4.5],
+    ["Dinaric Alps", [18.32, 44.02], 4.5],
+    ["Dângrêk Range", [103.24, 14.69], 4.5],
+    ["Hadhramaut", [49.2, 15.26], 4.5],
+    ["Hamgyong Mountains", [128.17, 41.17], 4.5],
+    ["Khasi Hills", [91.94, 25.89], 4.5],
+    ["Kuhrud Mountains", [52.75, 31.78], 4.5],
+    ["Lesser Caucasus", [45.25, 40.66], 4.5],
+    ["Loess Plateau", [107.46, 36.2], 4.5],
+    ["Lüliang Mountains", [112.06, 37.82], 4.5],
+    ["Naga Hills", [94.31, 25.41], 4.5],
+    ["Pontic Mountains", [36.38, 41.03], 4.5],
+    ["Qinling Mountains", [109.27, 33.72], 4.5],
+    ["Salt Range", [73.95, 33.66], 4.5],
+    ["Satpura Range", [77.63, 22.07], 4.5],
+    ["Sierra Morena", [-5.59, 38.1], 4.5],
+    ["Sierra Nevada", [-3.31, 37.33], 4.5],
+    ["Southern Ghats", [77.13, 9.55], 4.5],
+    ["Taihang Mountains", [113.74, 38.64], 4.5],
+    ["Ustyurt Plateau", [55.26, 43.92], 4.5],
+    ["Yin Mountains", [108.66, 41.61], 4.5],
+    ["Ahmar Mountains", [41.49, 9.08], 5],
+    ["Aravalli Range", [73.27, 25.83], 5],
+    ["Barisan Mountains", [101.99, -2.67], 5],
+    ["Bongo Massif", [22.51, 8.94], 5],
+    ["Brahui Range", [67.02, 29.48], 5],
+    ["Central Makran", [64.25, 27.19], 5],
+    ["Chota Nagpur Plateau", [83.23, 23.0], 5],
+    ["Fouta Djallon", [-12.5, 11.04], 5],
+    ["Guinea Highlands", [-8.85, 8.5], 5],
+    ["Hajar Mountains", [56.4, 24.23], 5],
+    ["Jabal al Abyad Plateau", [25.96, 18.46], 5],
+    ["Jebel Akhdar", [20.61, 32.17], 5],
+    ["Jebel Marra", [24.94, 14.21], 5],
+    ["Karatau Range", [68.61, 43.82], 5],
+    ["Kirthar Range", [66.92, 26.85], 5],
+    ["Kopet Dag", [57.99, 37.79], 5],
+    ["Lebanon Mountains", [35.84, 33.89], 5],
+    ["Libyan Plateau", [24.77, 30.91], 5],
+    ["Maoke Mountains", [137.84, -3.85], 5],
+    ["Massif Central", [3.19, 44.85], 5],
+    ["Ogo Mountains", [47.2, 10.77], 5],
+    ["Paropamisus Range", [64.11, 34.83], 5],
+    ["Pindus Mountains", [20.71, 39.93], 5],
+    ["Rif", [-4.23, 35.01], 5],
+    ["Stavropol Plateau", [43.22, 45.32], 5],
+    ["Sulaiman Range", [69.9, 31.53], 5],
+    ["Taurus Mountains", [33.07, 36.96], 5],
+    ["Tell Atlas", [0.02, 35.33], 5],
+    ["Transylvanian Alps", [24.13, 45.25], 5],
+    ["Tuwayq Mountains", [46.47, 22.7], 5],
+    ["Jos Plateau", [8.96, 9.76], 5.5],
+    ["Loma Mountains", [-11.1, 8.81], 5.5],
+    ["Mbang Mountains", [13.66, 7.59], 5.5],
+    ["Middle Atlas", [-4.56, 33.46], 5.5],
+    ["Ruwenzori Range", [30.01, 0.55], 5.5],
+  ];
+  for (const [name, lngLat, minZoom] of HIGHLANDS) LANDFORMS.push([name, minZoom <= 3 ? "high major" : "high", lngLat, minZoom]);
   const BIG = new Set(["Rub‘ al-Khali", "Ténéré", "Great Sand Sea", "Tanezrouft"]);
   const landNames = LANDFORMS.map(([name, kind, lngLat, minZoom]) => {
     const el = document.createElement("div");
@@ -708,7 +829,7 @@
   // The choice is remembered in this browser.
   const GROUPS = {
     roads: ["routes", "caravans", "caravans-hit", "caravan-stops"],
-    geography: ["biomes", "hamada", "hamada-stones", "erg", "erg-dunes", "relief"],
+    geography: ["biomes", "hamada", "hamada-stones", "erg", "erg-dunes", "elevation", "relief"],
     cities: [],
   };
   const shown = JSON.parse(localStorage.getItem("map-shown") || "{}");
