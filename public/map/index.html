@@ -33,7 +33,7 @@
       radial-gradient(ellipse at center, transparent 55%, rgba(90, 60, 25, .45) 100%);
   }
 
-  /* City pins: an ink dot with a name in an engraved-looking serif. The name shows only on hover. */
+  /* City pins: an ink dot with a name in an engraved-looking serif. The name shows on hover, or on a tap on phones. */
   .city { width: 11px; height: 11px; cursor: default; }  /* MapLibre positions it absolutely, which the name is placed against */
   .city .dot {
     position: absolute; inset: 0; box-sizing: border-box; border-radius: 50%; background: #7a2418;
@@ -45,7 +45,10 @@
     opacity: 0; transition: opacity .2s ease; pointer-events: none;
   }
   .city .name { top: calc(100% + 3px); left: 50%; transform: translateX(-50%); }
-  .city:hover .name { opacity: 1; }
+  .city.open .name { opacity: 1; }
+  /* only where there is a real hover: phones keep :hover stuck after a tap, which would block hiding it */
+  @media (hover: hover) { .city:hover .name { opacity: 1; } }
+  .city.open { z-index: 1; }
   .city:hover { z-index: 1; }
 
   .back {
@@ -249,6 +252,21 @@
     el.setAttribute("aria-label", name);
     new maplibregl.Marker({ element: el, anchor: "center" }).setLngLat(lngLat).addTo(map);  // the dot's centre is the city
   }
+
+  // A tap (or click) shows the name of the nearest dot within a fingertip of it, and hides any other.
+  // Tapping the same dot again, or empty map, hides it. Dots are too small to hit exactly on a phone.
+  const reach = matchMedia("(pointer: coarse)").matches ? 22 : 8;
+  map.getContainer().addEventListener("click", (e) => {
+    let best = null, bestD = reach;
+    for (const c of document.querySelectorAll(".city")) {
+      const r = c.getBoundingClientRect();
+      const d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
+      if (d <= bestD) { best = c; bestD = d; }
+    }
+    const wasOpen = best?.classList.contains("open");
+    document.querySelectorAll(".city.open").forEach((c) => c.classList.remove("open"));
+    if (best && !wasOpen) best.classList.add("open");
+  });
 </script>
 </body>
 </html>
