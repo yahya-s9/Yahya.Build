@@ -300,12 +300,15 @@
       paint: { "line-color": "#3f6426", "line-opacity": 0.7, "line-width": ["interpolate", ["linear"], ["zoom"], 2, 0.6, 7, 1.6] } },
   ];
 
-  // Colours taken from the Stitch painting: ochre land, paler sand in the deserts, soft cerulean seas.
+  // Land coloured by biome in muted atlas tones; soft cerulean seas as in the Stitch painting.
   const style = {
     version: 8,
     sources: {
       // OpenStreetMap data, served free by OpenFreeMap (no key). Only land cover and water are drawn: no labels, roads or borders.
       osm: { type: "vector", url: "https://tiles.openfreemap.org/planet" },
+      // Biomes from RESOLVE Ecoregions 2017 (CC-BY 4.0), grouped and simplified by docs/map/build_biomes.py.
+      biomes: { type: "geojson", data: "/map/biomes.geojson",
+                attribution: '<a href="https://ecoregions.appspot.com">RESOLVE Ecoregions</a> (CC-BY 4.0)' },
       // Elevation from the free AWS Terrain Tiles, drawn as soft relief shading for the mountains.
       dem: {
         type: "raster-dem", encoding: "terrarium", tileSize: 256, maxzoom: 12,
@@ -316,11 +319,21 @@
     },
     layers: [
       { id: "land", type: "background", paint: { "background-color": "#e3c98f" } },
-      { id: "sand", type: "fill", source: "osm", "source-layer": "landcover", filter: ["==", ["get", "class"], "sand"],
-        paint: { "fill-color": "#efdcae", "fill-opacity": 0.8, "fill-antialias": false } },
-      { id: "green", type: "fill", source: "osm", "source-layer": "landcover",
-        filter: ["in", ["get", "class"], ["literal", ["wood", "forest", "grass", "farmland"]]],
-        paint: { "fill-color": "#cdb377", "fill-opacity": 0.45, "fill-antialias": false } },
+      // Land colour by biome, like a physical atlas: yellow deserts, green forests, deltas and wetlands.
+      { id: "biomes", type: "fill", source: "biomes", paint: {
+        "fill-antialias": false,
+        "fill-color": ["match", ["get", "c"],
+          "desert", "#efd690",   // Sahara, Arabia, Thar, Taklamakan...
+          "salt", "#eee6cf",     // salt flats: Saharan chotts, Rann of Kutch
+          "grass", "#ddca8a",    // steppe and savanna
+          "med", "#cfc488",      // Mediterranean scrub and woodland
+          "dry", "#c6c487",      // dry tropical forest
+          "forest", "#a9bb7e",
+          "boreal", "#b2ba92",
+          "tundra", "#d5d2bc",
+          "wet", "#8eb468",      // river deltas, floodplains and mangroves: Nile, Inner Niger, Sudd, Iraqi marshes
+          "ice", "#f1ecdf",
+          "#e3c98f"] } },
       { id: "ice", type: "fill", source: "osm", "source-layer": "landcover", filter: ["==", ["get", "class"], "ice"],
         paint: { "fill-color": "#f3ead4", "fill-opacity": 0.9 } },
       { id: "relief", type: "hillshade", source: "dem",
