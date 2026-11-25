@@ -64,6 +64,13 @@
   .land-name.big { font-size: 18px; }
   .land-name.hidden { opacity: 0 !important; }  /* MapLibre sets an inline opacity on markers */
 
+  .route-popup .maplibregl-popup-content {
+    background: var(--paper); color: var(--ink); font: 13px/1.35 "IM Fell English", Georgia, serif;
+    padding: 7px 10px; border-radius: 3px; box-shadow: 0 1px 6px rgba(59, 42, 23, .35);
+  }
+  .route-popup b { font-size: 15px; font-weight: normal; font-style: italic; display: block; margin-bottom: 2px; }
+  .route-popup .maplibregl-popup-tip { border-top-color: var(--paper); border-bottom-color: var(--paper); }
+
   .back {
     position: fixed; top: 14px; left: 16px; z-index: 2; font: 13px "Silkscreen", monospace;
     color: var(--ink); text-decoration: none; text-shadow: 0 0 4px var(--paper), 0 0 4px var(--paper);
@@ -328,6 +335,9 @@
       // docs/map/build_routes.py.
       routes: { type: "geojson", data: "/map/routes.geojson",
                 attribution: '<a href="https://althurayya.github.io">al-Ṯurayyā</a> (CC BY 4.0)' },
+      // Trans-Saharan caravan routes, each from a named source (Ibn Battuta, Ibn Hawqal, al-Bakri, the Darb al-Arba'in
+      // travellers), joining only the stops the source names: docs/map/build_caravans.py.
+      caravans: { type: "geojson", data: "/map/caravans.geojson" },
       // Elevation from the free AWS Terrain Tiles, drawn as soft relief shading for the mountains.
       dem: {
         type: "raster-dem", encoding: "terrarium", tileSize: 256, maxzoom: 12,
@@ -378,6 +388,16 @@
         paint: { "line-color": "#6b3a1c", "line-dasharray": [2, 1.6],
                  "line-opacity": ["interpolate", ["linear"], ["zoom"], 2, 0.35, 5, 0.7],
                  "line-width": ["interpolate", ["linear"], ["zoom"], 2, 0.6, 5, 1.1, 8, 1.8] } },
+      // Caravan routes: bolder red-brown dashes between the stops their source names, with a ring at each stop.
+      { id: "caravans", type: "line", source: "caravans", filter: ["==", ["geometry-type"], "LineString"],
+        layout: { "line-cap": "round" },
+        paint: { "line-color": "#7a2418", "line-opacity": 0.85, "line-dasharray": [3, 2],
+                 "line-width": ["interpolate", ["linear"], ["zoom"], 2, 1.2, 5, 2, 8, 3] } },
+      { id: "caravans-hit", type: "line", source: "caravans", filter: ["==", ["geometry-type"], "LineString"],
+        paint: { "line-color": "#000", "line-opacity": 0, "line-width": 14 } },   // a wider invisible line, easier to hover or tap
+      { id: "caravan-stops", type: "circle", source: "caravans", filter: ["==", ["geometry-type"], "Point"],
+        paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 2, 2.5, 6, 4.5], "circle-color": "#efe1bf",
+                 "circle-stroke-color": "#7a2418", "circle-stroke-width": 1.5 } },
     ],
   };
 
@@ -459,6 +479,28 @@
     el.setAttribute("aria-label", name);
     new maplibregl.Marker({ element: el, anchor: "center" }).setLngLat(lngLat).addTo(map);  // the dot's centre is the city
   }
+
+  // Caravan routes and their stops: hovering (or tapping) shows the route's name and source, or the stop's name.
+  const routePopup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, className: "route-popup", maxWidth: "280px" });
+  const showRoute = (e) => {
+    const stop = map.queryRenderedFeatures(e.point, { layers: ["caravan-stops"] })[0];
+    const f = stop || e.features[0];
+    const box = document.createElement("div");
+    const title = document.createElement("b");
+    title.textContent = stop ? f.properties.stop : f.properties.name;
+    const note = document.createElement("div");
+    note.textContent = stop ? f.properties.note : f.properties.source;
+    box.append(title, note);
+    routePopup.setLngLat(e.lngLat).setDOMContent(box).addTo(map);
+  };
+  for (const layer of ["caravans-hit", "caravan-stops"]) {
+    map.on("mousemove", layer, (e) => { map.getCanvas().style.cursor = "help"; showRoute(e); });
+    map.on("mouseleave", layer, () => { map.getCanvas().style.cursor = ""; routePopup.remove(); });
+    map.on("click", layer, showRoute);
+  }
+  map.on("click", (e) => {
+    if (!map.queryRenderedFeatures(e.point, { layers: ["caravans-hit", "caravan-stops"] }).length) routePopup.remove();
+  });
 
   // A tap (or click) shows the name of the nearest dot within a fingertip of it, and hides any other.
   // Tapping the same dot again, or empty map, hides it. Dots are too small to hit exactly on a phone.

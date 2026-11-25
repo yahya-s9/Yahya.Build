@@ -1,0 +1,418 @@
+{
+"type": "FeatureCollection",
+"features": [
+{
+"type": "Feature",
+"properties": {
+"name": "Ibn Battuta's crossing",
+"source": "Ibn Battuta, Rihla, 1352: Sijilmasa to Taghaza in 25 days, on to Walata, two months in all",
+"stops": "Sijilmasa → Taghaza → Walata"
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-4.28,
+31.28
+],
+[
+-5.0,
+23.6
+],
+[
+-7.025,
+17.3
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Ibn Battuta's road to Takadda",
+"source": "Ibn Battuta, Rihla, 1353: from Gao by land to Takadda with a caravan from Ghadames",
+"stops": "Kawkaw → Takadda"
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.05,
+16.267
+],
+[
+6.783,
+17.518
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Sijilmasa to Awdaghust",
+"source": "Ibn Hawqal, 10th c.: a two months' journey; al-Bakri, 1068: 51 stages by way of Tamdult",
+"stops": "Sijilmasa → Awdaghust"
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-4.28,
+31.28
+],
+[
+-10.417,
+17.417
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Awdaghust to Ghana",
+"source": "Ibn Hawqal, 10th c.: about ten days",
+"stops": "Awdaghust → Ghana"
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-10.417,
+17.417
+],
+[
+-7.969,
+15.766
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Tadmakka to Wargalan",
+"source": "al-Bakri, 1068: 50 days in the Sahara, on the way to Qayrawan",
+"stops": "Tadmakka → Wargalan"
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+1.175,
+18.75
+],
+[
+5.317,
+31.95
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Tadmakka to Kawkaw",
+"source": "al-Bakri, 1068: 9 stages",
+"stops": "Tadmakka → Kawkaw"
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+1.175,
+18.75
+],
+[
+-0.05,
+16.267
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Darb al-Arba'in",
+"source": "The Forty Days' Road, Asyut to Darfur: travelled by Poncet (1698) and Browne (1793); stations after Shaw (1929)",
+"stops": "Asyut → Kharga Pass → Kharga → Bir al-Shab → Selima → Laqiya Arba'in → Bir Natrun → Kobbei"
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+31.186,
+27.178
+],
+[
+30.704,
+25.948
+],
+[
+30.559,
+25.439
+],
+[
+29.738,
+22.312
+],
+[
+29.317,
+21.367
+],
+[
+28.032,
+20.062
+],
+[
+26.633,
+18.217
+],
+[
+23.967,
+14.067
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"stop": "Sijilmasa",
+"note": "ruins by Rissani"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-4.28,
+31.28
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"stop": "Taghaza",
+"note": "salt mines"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-5.0,
+23.6
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"stop": "Walata",
+"note": "Iwalatan"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-7.025,
+17.3
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"stop": "Awdaghust",
+"note": "ruins at Tegdaoust"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-10.417,
+17.417
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"stop": "Ghana",
+"note": "Koumbi Saleh, the usual but disputed identification"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-7.969,
+15.766
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"stop": "Tadmakka",
+"note": "ruins by Essouk"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+1.175,
+18.75
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"stop": "Wargalan",
+"note": "Ouargla"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+5.317,
+31.95
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"stop": "Kawkaw",
+"note": "Gao"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.05,
+16.267
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"stop": "Takadda",
+"note": "ruins at Azelik"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+6.783,
+17.518
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"stop": "Asyut",
+"note": ""
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+31.186,
+27.178
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"stop": "Kharga Pass",
+"note": ""
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+30.704,
+25.948
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"stop": "Kharga",
+"note": "oasis"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+30.559,
+25.439
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"stop": "Bir al-Shab",
+"note": "well"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.738,
+22.312
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"stop": "Selima",
+"note": "oasis"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.317,
+21.367
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"stop": "Laqiya Arba'in",
+"note": "wells"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.032,
+20.062
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"stop": "Bir Natrun",
+"note": "wells"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+26.633,
+18.217
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"stop": "Kobbei",
+"note": "Darfur"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+23.967,
+14.067
+]
+}
+}
+]
+}
