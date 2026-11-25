@@ -71,6 +71,16 @@
   .route-popup b { font-size: 15px; font-weight: normal; font-style: italic; display: block; margin-bottom: 2px; }
   .route-popup .maplibregl-popup-tip { border-top-color: var(--paper); border-bottom-color: var(--paper); }
 
+  /* Show / hide panel, under the Home link. */
+  .toggles {
+    position: fixed; top: 40px; left: 12px; z-index: 2; margin: 0; padding: 6px 10px 7px; border: 1px solid rgba(59, 42, 23, .35);
+    border-radius: 3px; background: rgba(239, 225, 191, .88); box-shadow: 0 1px 4px rgba(59, 42, 23, .2);
+    display: flex; flex-direction: column; gap: 3px; font: 15px/1.2 "IM Fell English", Georgia, serif; color: var(--ink);
+  }
+  .toggles label { display: flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; }
+  .toggles input { accent-color: #7a2418; margin: 0; width: 14px; height: 14px; cursor: pointer; }
+  body.hide-cities .city, body.hide-geography .land-name { display: none; }
+
   .back {
     position: fixed; top: 14px; left: 16px; z-index: 2; font: 13px "Silkscreen", monospace;
     color: var(--ink); text-decoration: none; text-shadow: 0 0 4px var(--paper), 0 0 4px var(--paper);
@@ -82,6 +92,11 @@
 </head>
 <body>
 <a class="back" href="/">← Home</a>
+<fieldset class="toggles" aria-label="Show on the map">
+  <label><input type="checkbox" data-show="roads" checked> Roads</label>
+  <label><input type="checkbox" data-show="geography" checked> Geography</label>
+  <label><input type="checkbox" data-show="cities" checked> Cities</label>
+</fieldset>
 <div id="map" role="region" aria-label="Map of the Muslim world, from Iberia to the Indonesian archipelago"></div>
 <div class="paper"></div>
 <script>
@@ -503,11 +518,38 @@
     if (!map.queryRenderedFeatures(e.point, { layers: ["caravans-hit", "caravan-stops"] }).length) routePopup.remove();
   });
 
+  // Show / hide panel. Each box switches a group of map layers (and, for cities and geography, the HTML labels).
+  // The choice is remembered in this browser.
+  const GROUPS = {
+    roads: ["routes", "caravans", "caravans-hit", "caravan-stops"],
+    geography: ["biomes", "hamada", "hamada-stones", "erg", "erg-dunes", "relief"],
+    cities: [],
+  };
+  const shown = JSON.parse(localStorage.getItem("map-shown") || "{}");
+  const apply = (group, on) => {
+    for (const id of GROUPS[group]) if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", on ? "visible" : "none");
+    document.body.classList.toggle("hide-" + group, !on);
+    if (!on && group === "roads") routePopup.remove();
+    if (!on && group === "cities") document.querySelectorAll(".city.open").forEach((c) => c.classList.remove("open"));
+  };
+  for (const box of document.querySelectorAll(".toggles input")) {
+    const group = box.dataset.show;
+    if (shown[group] === false) box.checked = false;
+    box.addEventListener("change", () => {
+      apply(group, box.checked);
+      shown[group] = box.checked;
+      localStorage.setItem("map-shown", JSON.stringify(shown));
+    });
+  }
+  const applyAll = () => { for (const box of document.querySelectorAll(".toggles input")) apply(box.dataset.show, box.checked); };
+  if (map.isStyleLoaded()) applyAll(); else map.once("load", applyAll);
+
   // A tap (or click) shows the name of the nearest dot within a fingertip of it, and hides any other.
   // Tapping the same dot again, or empty map, hides it. Dots are too small to hit exactly on a phone.
   const reach = matchMedia("(pointer: coarse)").matches ? 22 : 8;
   map.getContainer().addEventListener("click", (e) => {
     let best = null, bestD = reach;
+    if (document.body.classList.contains("hide-cities")) return;
     for (const c of document.querySelectorAll(".city")) {
       const r = c.getBoundingClientRect();
       const d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
