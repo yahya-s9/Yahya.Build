@@ -65,6 +65,8 @@
   /* Highlands and mountain ranges: small spaced capitals in a dark umber, larger for the great ranges. */
   .land-name.high { color: #5e4026; font-style: normal; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; }
   .land-name.high.major { font-size: 12px; letter-spacing: .28em; }
+  /* Depressions: italic in a cool slate green, matching their tint. */
+  .land-name.low { color: #3f645c; font-size: 13px; letter-spacing: .05em; }
   .land-name.hidden { opacity: 0 !important; }  /* MapLibre sets an inline opacity on markers */
 
   .route-popup .maplibregl-popup-content {
@@ -585,6 +587,12 @@
       // The highest ground (Pamirs, Tibet, Himalaya) fades toward pale stone.
       { id: "elevation", type: "color-relief", source: "dem", paint: {
         "color-relief-color": ["interpolate", ["linear"], ["elevation"],
+          // Below sea level: a cool grey-green, deepest at the Dead Sea (about -430 m). It starts at -10 m so the
+          // averaged sea floor along coastlines doesn't tint the shore.
+          -400, "rgba(64, 108, 98, 0.5)",
+          -120, "rgba(74, 116, 104, 0.42)",
+          -30, "rgba(86, 126, 112, 0.28)",
+          -10, "rgba(86, 126, 112, 0)",
           300, "rgba(150, 110, 62, 0)",
           800, "rgba(150, 110, 62, 0.14)",
           1500, "rgba(135, 95, 52, 0.3)",
@@ -778,6 +786,26 @@
     ["Middle Atlas", [-4.56, 33.46], 5.5],
     ["Ruwenzori Range", [30.01, 0.55], 5.5],
   ];
+  // More highlands that Natural Earth doesn't name, each at its English Wikipedia article's coordinate (Wikidata P625
+  // where the article has none: Bale, Nafusa). Checked 2026-11-26. Sinai is placed at Mount Catherine, its highest peak.
+  HIGHLANDS.push(
+    ["Armenian Highlands", [43.372, 39.284], 3.5], ["Simien Mountains", [38.083, 13.267], 4.5], ["Bale Mountains", [39.819, 6.826], 4.5],
+    ["Nuba Mountains", [31.1, 12.017], 4.5], ["Red Sea Hills", [33.953, 25.661], 4.5], ["Sinai Mountains", [33.956, 28.509], 5],
+    ["Aurès", [6.637, 35.318], 5], ["Djurdjura (Kabylia)", [4.228, 36.447], 5.5], ["Nafusa Mountains", [11.793, 31.865], 5],
+    ["Anti-Lebanon", [36.5, 34.0], 5.5], ["Jabal al-Druze", [36.733, 32.667], 5.5], ["Haraz Mountains", [43.75, 15.167], 5.5],
+    ["Dhofar Mountains", [54.0, 17.1], 5], ["Zarafshan Range", [69.667, 39.333], 5], ["Hisar Range", [68.25, 38.917], 5.5],
+    ["Alay Range", [72.0, 39.667], 5], ["Spin Ghar", [70.367, 33.967], 5.5],
+  );
+  // Depressions, at their English Wikipedia article's coordinate (the Dead Sea's from Wikidata Q23883); checked 2026-11-26.
+  // Most lie below sea level; the Bodélé, the Aoukâr and the Caspian Depression are named basins.
+  const DEPRESSIONS = [
+    ["Dead Sea", [35.484, 31.521], 4.5], ["Qattara Depression", [27.5, 30.0], 4], ["Danakil Depression", [40.3, 14.242], 4.5],
+    ["Lake Assal", [42.417, 11.65], 5.5], ["Turpan Depression", [89.34, 42.78], 4.5], ["Karagiye", [51.79, 43.4], 5],
+    ["Faiyum", [30.581, 29.454], 5.5], ["Wadi el-Natrun", [30.333, 30.583], 6], ["Chott Melrhir", [6.333, 34.333], 5],
+    ["Sabkhat Ghuzayyil", [19.75, 29.833], 5.5], ["Bodélé Depression", [17.781, 16.956], 4.5], ["Aoukâr", [-9.5, 18.0], 5],
+    ["Caspian Depression", [49.0, 47.53], 4],
+  ];
+  for (const [name, lngLat, minZoom] of DEPRESSIONS) LANDFORMS.push([name, "low", lngLat, minZoom]);
   for (const [name, lngLat, minZoom] of HIGHLANDS) LANDFORMS.push([name, minZoom <= 3 ? "high major" : "high", lngLat, minZoom]);
   const BIG = new Set(["Rub‘ al-Khali", "Ténéré", "Great Sand Sea", "Tanezrouft"]);
   const landNames = LANDFORMS.map(([name, kind, lngLat, minZoom]) => {
