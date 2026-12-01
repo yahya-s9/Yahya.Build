@@ -21,6 +21,19 @@ window.PROJECT_OVERRIDES = {
 };
 
 /*
+ * SITE_PROJECTS: pages on this site that aren't on Devpost. Always shown, before the Devpost projects.
+ * Same fields as below; link is a path on yahya.build and opens in the same tab.
+ */
+window.SITE_PROJECTS = [
+  {
+    name: "Family Genealogy",
+    description: "An interactive family tree, with each name in its classical Arabic parts.",
+    link: "/tree",
+    thumbnail: "/projects/images/family-tree.jpg"
+  }
+];
+
+/*
  * PROJECTS: the backup list, shown only if Devpost can't be reached. Kept in step with the visible
  * Devpost projects; thumbnails are local copies in site/public/projects/images/.
  */

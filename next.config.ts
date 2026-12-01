@@ -16,6 +16,7 @@ const nextConfig: NextConfig = {
       { source: "/", destination: "/prayer/index.html" },
       { source: "/library", destination: "/library/index.html" },
       { source: "/projects", destination: "/projects/index.html" },
+      { source: "/tree", destination: "/tree/index.html" },
     ];
   },
 };

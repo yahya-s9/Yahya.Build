@@ -113,7 +113,8 @@
 <script>
   // Tiles come from the visible projects on Devpost (/projects/devpost), with PROJECT_OVERRIDES from
   // projects.js applied. If Devpost can't be reached, the backup list in projects.js is used instead.
-  // Text is inserted as text, never as HTML; only http(s) links are used.
+  // SITE_PROJECTS (pages on this site) come first. Text is inserted as text, never as HTML; only http(s)
+  // links and paths on this site are used.
   (function () {
     var grid = document.getElementById("grid");
     var overrides = window.PROJECT_OVERRIDES || {};
@@ -124,7 +125,8 @@
       var out = {}; [p, o].forEach(function (src) { for (var k in src) out[k] = src[k]; });
       return out;
     }
-    function usable(p) { return p && !p.hidden && p.name && /^https?:\/\//.test(p.link || ""); }
+    function usable(p) { return p && !p.hidden && p.name && /^(https?:\/\/|\/(?!\/))/.test(p.link || ""); }
+    var local = (window.SITE_PROJECTS || []).filter(usable);
 
     fetch("/projects/devpost")
       .then(function (r) { return r.ok ? r.json() : { projects: [] }; })
@@ -132,13 +134,16 @@
       .then(function (data) {
         var fromDevpost = (data && data.projects) || [];
         var list = (fromDevpost.length ? fromDevpost : window.PROJECTS || []).map(withOverrides).filter(usable);
+        list = local.concat(list);
         if (!list.length) { document.getElementById("empty").hidden = false; return; }
         list.forEach(render);
       });
 
     function render(p) {
       var tile = document.createElement("a");
-      tile.className = "tile"; tile.href = p.link; tile.target = "_blank"; tile.rel = "noopener";
+      tile.className = "tile"; tile.href = p.link;
+      var isLocal = p.link.charAt(0) === "/";   // a page on this site opens in the same tab
+      if (!isLocal) { tile.target = "_blank"; tile.rel = "noopener"; }
 
       var thumb;
       if (p.thumbnail) {
@@ -168,7 +173,10 @@
         body.appendChild(desc);
       }
       var host = document.createElement("span"); host.className = "host";
-      try { host.textContent = new URL(p.link).hostname.replace(/^www\./, "") + " ↗"; } catch (e) { host.textContent = "↗"; }
+      try {
+        var u = new URL(p.link, location.href);
+        host.textContent = isLocal ? "yahya.build" + u.pathname + " →" : u.hostname.replace(/^www\./, "") + " ↗";
+      } catch (e) { host.textContent = "↗"; }
       body.appendChild(host);
 
       tile.appendChild(thumb); tile.appendChild(body);
