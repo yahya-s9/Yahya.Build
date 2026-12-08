@@ -98,6 +98,16 @@
     font: 700 11px/1 "Silkscreen", monospace; letter-spacing: .15em; text-transform: uppercase;
   }
 
+  /* A tile with nothing to open: no lift, press or cursor. */
+  .tile.static:hover, .tile.static:active {
+    --e: var(--edge); transform: none;
+    box-shadow:
+      inset 0 3px 0 0 rgba(255, 255, 255, .06),
+      0 -3px 0 0 var(--e), 0 3px 0 0 var(--e), -3px 0 0 0 var(--e), 3px 0 0 0 var(--e),
+      0 11px 0 0 rgba(0, 0, 0, .45);
+  }
+  .tile.static:hover .name::before { visibility: hidden; }
+
   .empty { text-align: center; font-size: 17px; color: var(--muted); margin-top: 8px; }
 </style>
 </head>
@@ -113,7 +123,7 @@
 <script>
   // Tiles come from the visible projects on Devpost (/projects/devpost), with PROJECT_OVERRIDES from
   // projects.js applied. If Devpost can't be reached, the backup list in projects.js is used instead.
-  // SITE_PROJECTS (pages on this site) come first. Text is inserted as text, never as HTML; only http(s)
+  // SITE_PROJECTS (pages on this site) come first and OLDER_PROJECTS last. Text is inserted as text, never as HTML; only http(s)
   // links and paths on this site are used.
   (function () {
     var grid = document.getElementById("grid");
@@ -127,6 +137,8 @@
     }
     function usable(p) { return p && !p.hidden && p.name && /^(https?:\/\/|\/(?!\/))/.test(p.link || ""); }
     var local = (window.SITE_PROJECTS || []).filter(usable);
+    // Older projects may have no link at all; a link that is given must still be safe.
+    var older = (window.OLDER_PROJECTS || []).filter(function (p) { return p && !p.hidden && p.name && (!p.link || usable(p)); });
 
     fetch("/projects/devpost")
       .then(function (r) { return r.ok ? r.json() : { projects: [] }; })
@@ -134,16 +146,16 @@
       .then(function (data) {
         var fromDevpost = (data && data.projects) || [];
         var list = (fromDevpost.length ? fromDevpost : window.PROJECTS || []).map(withOverrides).filter(usable);
-        list = local.concat(list);
+        list = local.concat(list, older);
         if (!list.length) { document.getElementById("empty").hidden = false; return; }
         list.forEach(render);
       });
 
     function render(p) {
-      var tile = document.createElement("a");
-      tile.className = "tile"; tile.href = p.link;
-      var isLocal = p.link.charAt(0) === "/";   // a page on this site opens in the same tab
-      if (!isLocal) { tile.target = "_blank"; tile.rel = "noopener"; }
+      var tile = document.createElement(p.link ? "a" : "div");
+      tile.className = "tile" + (p.link ? "" : " static");
+      var isLocal = !!p.link && p.link.charAt(0) === "/";   // a page on this site opens in the same tab
+      if (p.link) { tile.href = p.link; if (!isLocal) { tile.target = "_blank"; tile.rel = "noopener"; } }
 
       var thumb;
       if (p.thumbnail) {
@@ -173,7 +185,8 @@
         body.appendChild(desc);
       }
       var host = document.createElement("span"); host.className = "host";
-      try {
+      if (p.label) host.textContent = p.label;
+      else if (p.link) try {
         var u = new URL(p.link, location.href);
         host.textContent = isLocal ? "yahya.build" + u.pathname + " →" : u.hostname.replace(/^www\./, "") + " ↗";
       } catch (e) { host.textContent = "↗"; }

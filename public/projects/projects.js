@@ -34,6 +34,31 @@ window.SITE_PROJECTS = [
 ];
 
 /*
+ * OLDER_PROJECTS: earlier work that isn't on Devpost. Always shown, after the Devpost projects, in this
+ * order. Same fields as above; link is optional (no link = a tile that doesn't open anything), and
+ * label, if given, replaces the small line at the bottom of the tile (normally the link's site).
+ */
+window.OLDER_PROJECTS = [
+  {
+    name: "Secure File Sharing System",
+    description: "Encrypted, signed file sharing in Go that withstood the course staff's attacks. Placed 27th of 315 teams.",
+    link: "https://su23.cs161.org/proj2/",
+    label: "CS 161 · Go ↗"
+  },
+  {
+    name: "Breaching a Vulnerable Web Server",
+    description: "Broke into an insecure file host with SQL injection, XSS, CSRF and path traversal.",
+    link: "https://su23.cs161.org/proj3/",
+    label: "CS 161 ↗"
+  },
+  {
+    name: "S1XT33N: Voice-Controlled Car",
+    description: "An Arduino car that knows voice commands by PCA (95% accuracy) and steers with closed-loop control.",
+    label: "EECS 16B · Arduino, C++"
+  }
+];
+
+/*
  * PROJECTS: the backup list, shown only if Devpost can't be reached. Kept in step with the visible
  * Devpost projects; thumbnails are local copies in site/public/projects/images/.
  */
