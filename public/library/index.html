@@ -348,6 +348,11 @@
       font-size: 12px;
     }
 
+    .about a + a {
+      margin-top: 0;
+      padding-top: 0;
+    }
+
     .list {
       display: flex;
       flex-direction: column;
@@ -5890,6 +5895,13 @@ scene.fog = new THREE.FogExp2(0x111827, 0.012);
         source.target = "_blank";
         source.rel = "noopener noreferrer";
         about.append(source);
+      }
+      if (data.guide) {
+        const guide = element("a", "guide", "Reading guide ↗");
+        guide.href = data.guide;
+        guide.target = "_blank";
+        guide.rel = "noopener noreferrer";
+        about.append(guide);
       }
 
       const list = element("div", "list");

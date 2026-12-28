@@ -6,6 +6,7 @@ import type { FlatBook, ScrollItem, SpineBook, TocEntry } from "@/data/bookcase"
 import { openNotes, type NotesDoc } from "@/lib/pdf-notes";
 import { lookOf } from "@/lib/look";
 import { tween, type Bezier, type Frame } from "@/lib/tween";
+import GuideButton from "./GuideButton";
 import MobileReader from "./MobileReader";
 import { Spine, coverBase } from "./Books";
 import CoverArt from "./CoverArt";
@@ -325,6 +326,7 @@ export default function BookOpen({ open, origin, onClose }: { open: OpenBook; or
                   <p className="font-serif text-base">{author}</p>
                   {i.authorAr && <p className="text-sm" style={{ ...NASTALIQ, lineHeight: 1.9 }}>{i.authorAr}</p>}
                   {i.subject && <p className="font-serif text-sm italic opacity-80 max-w-[17rem]">“{i.subject}”</p>}
+                  {i.guide && <GuideButton href={i.guide} color={look.color} />}
                 </div>
   );
   const tocPage = (

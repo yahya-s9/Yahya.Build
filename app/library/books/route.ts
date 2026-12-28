@@ -16,6 +16,7 @@ export async function GET() {
       author: b.info?.author,
       subject: b.info?.subject,
       link: b.info?.link,
+      guide: b.info?.guide,
       colors: [b.grad[1], b.edge, "titleColor" in b ? b.titleColor : b.labelColor],
       contents: (b.info?.toc ?? []).map((e) => ({ n: e.n, title: e.title, href: e.href, pages: [] })),
     })),

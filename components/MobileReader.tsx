@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { BookInfo, TocEntry } from "@/data/bookcase";
 import { openNotes, type NotesDoc } from "@/lib/pdf-notes";
+import GuideButton from "./GuideButton";
 
 const NASTALIQ = { fontFamily: "'Noto Nastaliq Urdu', serif" };
 
@@ -82,6 +83,7 @@ export default function MobileReader({ title, info, author, color }: { title: st
         <p className="font-serif text-base">{author}</p>
         {info.authorAr && <p className="text-sm" style={{ ...NASTALIQ, lineHeight: 1.9 }}>{info.authorAr}</p>}
         {info.subject && <p className="max-w-[17rem] font-serif text-sm italic opacity-80">“{info.subject}”</p>}
+        {info.guide && <GuideButton href={info.guide} color={color} />}
       </div>
 
       {chapters.length > 0 && (

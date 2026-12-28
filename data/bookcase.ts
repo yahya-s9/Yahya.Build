@@ -11,6 +11,7 @@ export type BookInfo = {
   toc?: TocEntry[];
   ar?: string; title?: string; subtitle?: string; author?: string; authorAr?: string;
   subject?: string; school?: string; date?: string; edition?: string; binding?: string; link?: string;
+  guide?: string; // a reading guide (PDF or page) for the book
 };
 
 export type CoverKey = "cinnabar" | "lapis" | "malachite" | "saffron" | "onyx" | "plum" | "terracotta" | "teal" | "umber" | "dual";
