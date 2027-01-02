@@ -13,6 +13,7 @@ Every **folder** is a **shelf**. Put one Markdown file in it (`books.md`, `index
 title: Diwan & Poetry        # optional, overrides the folder name
 arabic: دیوان و ادب          # optional, script label on the shelf
 bookend: brass               # optional: brass | wood (default wood)
+row: 1                       # optional: folders with the same row share one shelf on the page; default: same as the folder before
 ---
 
 ## Divan of Hafez

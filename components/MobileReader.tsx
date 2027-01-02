@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { BookInfo, TocEntry } from "@/data/bookcase";
 import { openNotes, type NotesDoc } from "@/lib/pdf-notes";
 import GuideButton from "./GuideButton";
@@ -40,31 +40,57 @@ function Page({ doc, n }: { doc: NotesDoc; n: number }) {
   );
 }
 
-/** The phone version of an open book: the title page, then the notes as one long scroll. No page turning. */
+/** The phone version of an open book: the title page and contents, then the notes you pick as one long scroll. */
 export default function MobileReader({ title, info, author, color }: { title: string; info: BookInfo; author: string; color: string }) {
-  const chapters: TocEntry[] = (info.toc ?? []).filter((e) => e.href);
-  const [sel, setSel] = useState(0);
+  const toc = info.toc ?? [];
+  const hasNotes = toc.some((e) => e.href);
+  const [sel, setSel] = useState<TocEntry | null>(null); // null = the title page and contents
   const [doc, setDoc] = useState<NotesDoc | null>(null);
   const [failed, setFailed] = useState(false);
   const scroller = useRef<HTMLDivElement>(null);
-  const notesTop = useRef<HTMLDivElement>(null);
+  const contentsAt = useRef(0); // where the contents were scrolled to when you left them
 
   useEffect(() => {
-    const entry = chapters[sel];
-    if (!entry?.href) return;
+    if (!sel?.href) return;
     let live = true;
     setDoc(null);
     setFailed(false);
-    openNotes(entry.href).then((d) => live && setDoc(d)).catch(() => live && setFailed(true));
+    openNotes(sel.href).then((d) => live && setDoc(d)).catch(() => live && setFailed(true));
     return () => { live = false; };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sel]);
 
-  const choose = (k: number) => {
-    setSel(k);
-    // start the chosen chapter at the top of the notes
-    requestAnimationFrame(() => notesTop.current?.scrollIntoView({ block: "start" }));
+  const choose = (e: TocEntry) => {
+    contentsAt.current = scroller.current?.scrollTop ?? 0;
+    setSel(e);
   };
+
+  // notes start at their top; the contents come back where you left them
+  useLayoutEffect(() => {
+    if (scroller.current) scroller.current.scrollTop = sel ? 0 : contentsAt.current;
+  }, [sel]);
+
+  if (sel) {
+    return (
+      <div ref={scroller} className="ob-reader parchment" role="dialog" aria-label={`${title}: ${sel.title}`}>
+        <div className="sticky top-0 z-10 flex items-center gap-3 px-3 py-1 font-serif text-sm" style={{ color: "#3a2a18", background: "#ecdcb0", borderBottom: "1px solid rgba(90,60,25,.25)" }}>
+          <button type="button" onClick={() => setSel(null)} className="min-h-[44px] shrink-0 pr-1">← Contents</button>
+          <span className="min-w-0 flex-1 truncate text-right opacity-70">{sel.title}</span>
+        </div>
+        <div className="px-3 pb-6 pt-4">
+          {failed ? (
+            <p className="py-10 text-center font-serif text-sm">
+              These notes couldn’t be loaded.{" "}
+              <a href={sel.href} target="_blank" rel="noopener noreferrer" className="underline">Open on GitHub ↗</a>
+            </p>
+          ) : doc ? (
+            Array.from({ length: doc.pages }, (_, k) => <Page key={k} doc={doc} n={k + 1} />)
+          ) : (
+            <p className="py-16 text-center text-xs uppercase tracking-[0.3em] opacity-50">Opening the notes…</p>
+          )}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div ref={scroller} className="ob-reader parchment" role="dialog" aria-label={title}>
@@ -86,37 +112,29 @@ export default function MobileReader({ title, info, author, color }: { title: st
         {info.guide && <GuideButton href={info.guide} color={color} />}
       </div>
 
-      {chapters.length > 0 && (
-        <>
-          <div ref={notesTop} className="sticky top-0 z-10 px-4 py-2" style={{ background: "linear-gradient(#ecdcb0, rgba(236,220,176,.92))", borderTop: "1px solid rgba(90,60,25,.25)", borderBottom: "1px solid rgba(90,60,25,.25)" }}>
-            <label className="flex items-center gap-2 font-serif text-sm" style={{ color: "#3a2a18" }}>
-              <span className="text-[10px] uppercase tracking-[0.3em] opacity-60">Contents</span>
-              <select
-                value={sel}
-                onChange={(e) => choose(Number(e.target.value))}
-                className="min-w-0 flex-1 rounded-sm border bg-transparent px-2 py-1"
-                style={{ borderColor: "rgba(90,60,25,.35)" }}
-                aria-label="Jump to a chapter"
-              >
-                {chapters.map((e, k) => (
-                  <option key={k} value={k}>{e.n ? `${e.n}. ` : ""}{e.title}</option>
-                ))}
-              </select>
-            </label>
-          </div>
-          <div className="px-3 pb-10 pt-4">
-            {failed ? (
-              <p className="py-10 text-center font-serif text-sm">
-                These notes couldn’t be loaded.{" "}
-                <a href={chapters[sel].href} target="_blank" rel="noopener noreferrer" className="underline">Open on GitHub ↗</a>
-              </p>
-            ) : doc ? (
-              Array.from({ length: doc.pages }, (_, k) => <Page key={`${sel}-${k}`} doc={doc} n={k + 1} />)
-            ) : (
-              <p className="py-16 text-center text-xs uppercase tracking-[0.3em] opacity-50">Opening the notes…</p>
-            )}
-          </div>
-        </>
+      {hasNotes && (
+        <div className="px-5 pb-10 pt-2 font-serif" style={{ color: "#3a2a18" }}>
+          <p className="text-center text-[10px] uppercase tracking-[0.4em] opacity-70">Contents</p>
+          <span className="mx-auto mb-2 mt-3 block h-px w-12 opacity-40" style={{ background: "#3a2a18" }} />
+          <ol className="text-[15px] leading-snug">
+            {toc.map((e, k) => (
+              <li key={k}>
+                {e.href ? (
+                  <button type="button" onClick={() => choose(e)} className="flex min-h-[44px] w-full items-center gap-3 text-left">
+                    <span className="w-7 shrink-0 text-right tabular-nums opacity-55">{e.n}</span>
+                    <span className="flex-1">{e.title}</span>
+                    <span aria-hidden className="opacity-50">›</span>
+                  </button>
+                ) : (
+                  <div className="flex gap-3 py-1.5 opacity-50">
+                    <span className="w-7 shrink-0 text-right tabular-nums">{e.n}</span>
+                    <span className="flex-1">{e.title}</span>
+                  </div>
+                )}
+              </li>
+            ))}
+          </ol>
+        </div>
       )}
     </div>
   );

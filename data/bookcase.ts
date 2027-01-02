@@ -36,6 +36,7 @@ export type ScrollItem = Common & {
 };
 
 export type Shelf = {
+  row?: number; // subjects with the same row share a shelf on /bookshelf
   arabic?: string; sec?: string; plinth?: string; bookend?: "brass" | "wood";
   books: SpineBook[]; stack?: FlatBook[]; scrolls?: ScrollItem[];
 };

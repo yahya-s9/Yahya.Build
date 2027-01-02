@@ -16,6 +16,7 @@ export type OpenBook = { book: SpineBook | FlatBook | ScrollItem; index: number 
 const ASPECT = 4 / 3; // height / width of the cover
 const EASE: Bezier = [0.22, 1, 0.36, 1];
 const EASE_IN_OUT: Bezier = [0.77, 0, 0.175, 1];
+const BISMILLAH = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
 const NASTALIQ = { fontFamily: "'Noto Nastaliq Urdu', serif" };
 
 type Geo = { W: number; H: number; D: number; vw: number; vh: number; wide: boolean };
@@ -91,8 +92,6 @@ export default function BookOpen({ open, origin, onClose }: { open: OpenBook; or
   const closing = useRef(false);
   const reduce = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const shift = g.wide ? g.W / 2 : 0;
-  const step = g.wide ? 2 : 1; // pages that come into view with each turn: a spread, or a single page on a phone
-  const [sheet, setSheet] = useState(false); // the contents, as a sheet, on a phone
   const frontZ = `translateZ(${g.D / 2}px)`;
   const i = b.info ?? {};
   const author = i.author ?? ("author" in b ? b.author : "") ?? "";
@@ -176,83 +175,60 @@ export default function BookOpen({ open, origin, onClose }: { open: OpenBook; or
 
 
   // ---- reading the notes inside the book ----
-  // right = the page on the right-hand side (0 = the title page); the left-hand side shows the page before it (0 = the contents).
-  const firstNote = i.toc?.find((e) => e.href);
-  const [reading, setReading] = useState<{ entry: TocEntry; doc: NotesDoc | null; failed?: boolean } | null>(
-    firstNote ? { entry: firstNote, doc: null } : null,
-  );
-  const [right, setRight] = useState(0);
+  // The book is a row of spreads. Spread 0 is the title page and the contents; spread k shows pages 2k-1 and 2k of the
+  // notes you picked. The two sides are kept apart because, while a leaf turns, each side already shows what is under it.
+  const hasNotes = !!i.toc?.some((e) => e.href);
+  const [reading, setReading] = useState<{ entry: TocEntry; doc: NotesDoc | null; failed?: boolean } | null>(null);
   const [left, setLeft] = useState(0);
-  const [leaf, setLeaf] = useState<{ page: number; dir: "fwd" | "back" } | null>(null);
+  const [right, setRight] = useState(0);
+  const [leaf, setLeaf] = useState<{ front: number; back: number; dir: "fwd" | "back" } | null>(null);
   const [images, setImages] = useState<Record<number, string>>({});
   const leafRef = useRef<HTMLDivElement>(null);
+  const leafDone = useRef<() => void>(() => {});
   const flipping = useRef(false);
+  const tocScroll = useRef(0); // the contents reopen where you left them
+  const docs = useRef(new Map<string, Promise<NotesDoc>>());
   const doc = reading?.doc ?? null;
+  const last = doc ? Math.ceil(doc.pages / 2) : 1; // the last spread of these notes
 
-  const load = useCallback((entry: TocEntry) => {
-    if (!entry.href) return;
-    setImages({});
-    setReading({ entry, doc: null });
-    openNotes(entry.href)
-      .then((d) => setReading((r) => (r && r.entry === entry ? { ...r, doc: d } : r)))
-      .catch(() => setReading((r) => (r && r.entry === entry ? { ...r, failed: true } : r)));
+  const fetchNotes = useCallback((href: string) => {
+    let d = docs.current.get(href);
+    if (!d) {
+      d = openNotes(href);
+      docs.current.set(href, d);
+      d.catch(() => docs.current.delete(href)); // a failed download can be tried again
+    }
+    return d;
   }, []);
 
-  // start fetching the first set of notes as soon as the book is in your hands
-  useEffect(() => {
-    if (g.wide && firstNote && phase === "closed") load(firstNote);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [phase === "closed"]);
-
-  // draw the pages around the one you're on, ahead of time
+  // draw the pages around the ones you're on, ahead of time
   useEffect(() => {
     if (!doc || right < 1) return;
-    for (const n of [right, right - 1, right + 1, right + 2, right + 3]) {
-      if (n < 1 || n > doc.pages) continue;
-      doc.render(n).then((img) => setImages((prev) => (prev[n] ? prev : { ...prev, [n]: img }))).catch(() => {});
+    let live = true; // pages of notes you have since left must not land in the next ones
+    for (let n = Math.max(1, 2 * right - 3); n <= Math.min(doc.pages, 2 * right + 2); n++) {
+      doc.render(n).then((img) => { if (live) setImages((prev) => (prev[n] ? prev : { ...prev, [n]: img })); }).catch(() => {});
     }
+    return () => { live = false; };
   }, [doc, right]);
 
-  const turn = useCallback((dir: "fwd" | "back", page: number, then: () => void) => {
+  // Turn one leaf from the spread you're on to spread `to`, however far away it is.
+  const turnTo = useCallback((to: number) => {
+    if (flipping.current || phaseRef.current !== "open" || to === right) return;
+    if (reduce) { setLeft(to); setRight(to); return; }
     flipping.current = true;
-    if (reduce) { then(); flipping.current = false; return; }
-    setLeaf({ page, dir });
-    leafDone.current = then;
-  }, [reduce]);
-  const leafDone = useRef<() => void>(() => {});
-
-  // Like a real book: a leaf has one page on its front and the next page on its back.
-  // The right-hand page is always odd (1, 3, 5…); the left-hand page is the even one before it.
-  const flip = useCallback((dir: "fwd" | "back") => {
-    if (!reading || flipping.current || phaseRef.current !== "open") return;
-    const pages = doc?.pages ?? Infinity;
-    if (dir === "fwd") {
-      if (right === 0) {
-        // the title page turns over; its back is the contents, so the contents stay in view
-        turn("fwd", 0, () => { setLeft(0); setRight(1); });
-        setRight(1);
-      } else if (right < pages) {
-        // page `right` is on the front of the leaf, page `right + 1` on its back
-        turn("fwd", right, () => setLeft(right + 1));
-        setRight(right + step);
-      } else {
-        // the end of these notes: go on to the next set
-        const list = (i.toc ?? []).filter((e) => e.href);
-        const next = list[list.findIndex((e) => e === reading.entry) + 1];
-        if (next) { setLeft(0); setRight(1); load(next); }
-      }
+    if (to > right) {
+      leafDone.current = () => setLeft(to);
+      setLeaf({ front: right, back: to, dir: "fwd" });
+      setRight(to);
     } else {
-      if (right === 0) return;
-      if (right === 1) {
-        // back to the title page
-        turn("back", 0, () => { setRight(0); setLeft(0); });
-      } else {
-        // the leaf comes back from the left: its back is the page you were reading on the left
-        turn("back", right - step, () => setRight(right - step));
-        setLeft(Math.max(0, right - step - 1));
-      }
+      leafDone.current = () => setRight(to);
+      setLeaf({ front: to, back: right, dir: "back" });
+      setLeft(to);
     }
-  }, [doc, i.toc, load, reading, right, step, turn]);
+  }, [reduce, right]);
+
+  const next = useCallback(() => { if (right > 0 && right < last) turnTo(right + 1); }, [last, right, turnTo]);
+  const prev = useCallback(() => { if (right > 0) turnTo(right - 1); }, [right, turnTo]);
 
   // the turning leaf: hinged on the spine, it carries one page across
   useLayoutEffect(() => {
@@ -271,54 +247,31 @@ export default function BookOpen({ open, origin, onClose }: { open: OpenBook; or
     };
     a.finished.then(done).catch(done);
     setTimeout(done, 1150);
-  }, [leaf, g.D]);
-
-  // back to the title page, from anywhere
-  const toFront = () => {
-    if (flipping.current) return;
-    setRight(0);
-    setLeft(0);
-  };
-
-  // jump to the spread whose right-hand page is `r` (0 = the title page)
-  const goTo = (r: number) => {
-    if (flipping.current || r === right) return;
-    setRight(r);
-    setLeft(r <= 1 ? 0 : r - 1);
-  };
-  const spreads = doc
-    ? g.wide
-      ? Array.from({ length: Math.ceil(doc.pages / 2) + 1 }, (_, k) => 2 * k + 1).filter((r) => r - 1 <= doc.pages)
-      : Array.from({ length: doc.pages }, (_, k) => k + 1)
-    : [];
+  }, [leaf, g.D, g.wide]);
 
   useEffect(() => {
-    if (!reading) return;
     const onKey = (e: KeyboardEvent) => {
-      if ((e.target as HTMLElement | null)?.tagName === "SELECT") return;
-      if (e.key === "ArrowRight") { e.preventDefault(); flip("fwd"); }
-      else if (e.key === "ArrowLeft") { e.preventDefault(); flip("back"); }
+      if (e.key === "ArrowRight") { e.preventDefault(); next(); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); prev(); }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [reading, flip]);
+  }, [next, prev]);
 
-  // clicking a chapter in the contents: jump straight to it
-  const startReading = (entry: TocEntry) => {
-    if (flipping.current) return;
-    setSheet(false);
-    if (right === 0) {
-      turn("fwd", 0, () => { setLeft(0); setRight(1); });
-      setRight(1);
-    } else {
-      setLeft(0);
-      setRight(1);
-    }
-    load(entry);
+  // picking notes from the contents turns the page to them
+  const pick = (entry: TocEntry) => {
+    if (!entry.href || flipping.current || phaseRef.current !== "open") return;
+    setImages({});
+    setReading({ entry, doc: null });
+    fetchNotes(entry.href)
+      .then((d) => setReading((r) => (r && r.entry === entry ? { ...r, doc: d } : r)))
+      .catch(() => setReading((r) => (r && r.entry === entry ? { ...r, failed: true } : r)));
+    turnTo(1);
   };
 
   const detailsPage = (
     <div className="flex h-full flex-col items-center justify-center gap-3 px-8 py-10 text-center">
+                  {hasNotes && <p dir="rtl" lang="ar" className="mb-2 text-xl leading-[2.3]" style={{ ...NASTALIQ, textShadow: "0 0 .6px rgba(58,42,24,.5)" }}>{BISMILLAH}</p>}
                   <span className="text-xs tracking-[0.4em]" style={{ color: look.color }}>❖ ✦ ❖</span>
                   {i.ar && <h2 className="text-3xl leading-[1.8]" style={{ ...NASTALIQ, color: "#2f2012" }}>{i.ar}</h2>}
                   <h3 className="font-headline-md text-lg tracking-[0.12em] uppercase" dangerouslySetInnerHTML={{ __html: i.title ?? b.tip[0] }} />
@@ -333,13 +286,16 @@ export default function BookOpen({ open, origin, onClose }: { open: OpenBook; or
     <div className="flex h-full flex-col px-7 pb-6 pt-8" style={{ color: "#3a2a18" }}>
       <p className="text-center text-[10px] uppercase tracking-[0.4em] opacity-70">Contents</p>
       <span className="mx-auto mt-3 mb-3 h-px w-12 opacity-40" style={{ background: "#3a2a18" }} />
-      <ol className="ob-toc min-h-0 flex-1 space-y-1.5 overflow-y-auto pr-2 font-serif text-[13px] leading-snug">
+      <ol
+        ref={(el) => { if (el) el.scrollTop = tocScroll.current; }}
+        onScroll={(e) => { tocScroll.current = e.currentTarget.scrollTop; }}
+        className="ob-toc min-h-0 flex-1 space-y-1.5 overflow-y-auto pr-2 font-serif text-[13px] leading-snug">
         {(i.toc ?? []).map((e, k) => (
           <li key={k} className="flex gap-3">
             <span className="w-8 shrink-0 text-right tabular-nums opacity-55">{e.n}</span>
             {e.href ? (
               <span className="flex-1">
-                <button type="button" onClick={() => startReading(e)} className="text-left underline decoration-transparent underline-offset-2 transition hover:decoration-current" style={{ fontWeight: right > 0 && reading?.entry === e ? 700 : undefined }}>
+                <button type="button" onClick={() => pick(e)} onPointerEnter={() => { fetchNotes(e.href!).catch(() => {}); }} className="text-left underline decoration-transparent underline-offset-2 transition hover:decoration-current" style={{ fontWeight: reading?.entry === e ? 700 : undefined }}>
                   {e.title}
                 </button>
                 <a href={e.href} target="_blank" rel="noopener noreferrer" aria-label="Open the PDF on GitHub" className="ml-2 opacity-40 hover:opacity-80">↗</a>
@@ -352,7 +308,7 @@ export default function BookOpen({ open, origin, onClose }: { open: OpenBook; or
       </ol>
     </div>
   );
-  // the first page of every book
+  // the first page of a book without notes (with notes, it heads the title page)
   const bismillahPage = (
     <div className="flex h-full flex-col items-center justify-center gap-5 px-6 text-center" style={{ color: "#3a2a18" }}>
       <span className="text-xs tracking-[0.5em] opacity-70">❖ ✦ ❖</span>
@@ -362,14 +318,11 @@ export default function BookOpen({ open, origin, onClose }: { open: OpenBook; or
         className="text-[2.1rem] leading-[2.3]"
         style={{ ...NASTALIQ, textShadow: "0 0 .6px rgba(58,42,24,.5)" }}
       >
-        بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+        {BISMILLAH}
       </p>
       <span className="h-px w-16 opacity-40" style={{ background: "#3a2a18" }} />
     </div>
   );
-  // the left-hand page: the Bismillah, until the title page has been turned; then the contents (if the book has notes)
-  const leftPage = reading && right > 0 && leaf?.page !== 0 ? tocPage : bismillahPage;
-
   const notesPage = (n: number) => (
     <div className="absolute inset-0">
       {doc && n > doc.pages ? null : images[n] ? (
@@ -381,6 +334,17 @@ export default function BookOpen({ open, origin, onClose }: { open: OpenBook; or
       {!(doc && n > doc.pages) && <span className="absolute bottom-2 left-0 right-0 text-center text-[10px] tracking-[0.3em] opacity-50">{n}</span>}
     </div>
   );
+
+  const failedPage = (
+    <div className="flex h-full flex-col items-center justify-center gap-3 px-8 text-center font-serif text-sm">
+      <p>These notes couldn’t be loaded.</p>
+      <a href={reading?.entry.href} target="_blank" rel="noopener noreferrer" className="underline">Open on GitHub ↗</a>
+    </div>
+  );
+  const leftOf = (k: number) => (k === 0 ? (hasNotes ? detailsPage : bismillahPage) : reading?.failed ? failedPage : notesPage(2 * k - 1));
+  const rightOf = (k: number) => (k === 0 ? (hasNotes ? tocPage : detailsPage) : reading?.failed ? null : notesPage(2 * k));
+  // clicking a page turns it, unless the click was on a link
+  const onPage = (turnPage: () => void) => (e: React.MouseEvent) => { if (!(e.target as HTMLElement).closest("a, button")) turnPage(); };
 
   const { W, H, D } = g;
 
@@ -415,36 +379,27 @@ export default function BookOpen({ open, origin, onClose }: { open: OpenBook; or
             <div className="ob-face" style={{ background: look.color, transform: `translateZ(${D / 2 - 6}px)` }} />
             <div
               className="ob-face parchment gutter-l"
-              style={{ width: W - 9, height: H - 12, top: 6, left: 1, transform: `translateZ(${D / 2 - 2}px)`, cursor: reading ? "pointer" : undefined }}
-              onClick={reading ? () => flip("fwd") : undefined}
+              style={{ width: W - 9, height: H - 12, top: 6, left: 1, transform: `translateZ(${D / 2 - 2}px)`, cursor: right > 0 && right < last ? "pointer" : undefined }}
+              onClick={onPage(next)}
             >
-              {right === 0 ? (
-                detailsPage
-              ) : reading?.failed ? (
-                <div className="flex h-full flex-col items-center justify-center gap-3 px-8 text-center font-serif text-sm">
-                  <p>These notes couldn’t be loaded.</p>
-                  <a href={reading.entry.href} target="_blank" rel="noopener noreferrer" className="underline" onClick={(e) => e.stopPropagation()}>Open on GitHub ↗</a>
-                </div>
-              ) : (
-                notesPage(right)
-              )}
+              {rightOf(right)}
             </div>
 
             {/* the leaf that turns */}
             {leaf && (
               <div ref={leafRef} className="ob-leaf" style={{ width: W - 9, height: H - 12, top: 6, left: 1, transform: `translateZ(${D / 2 + 1}px) rotateY(${leaf.dir === "fwd" ? 0 : -180}deg)` }}>
-                <div className="ob-face parchment gutter-l">{leaf.page === 0 ? detailsPage : notesPage(leaf.page)}</div>
-                <div className="ob-face parchment gutter-r" style={{ transform: "rotateY(180deg)" }}>{leaf.page === 0 ? tocPage : notesPage(leaf.page + 1)}</div>
+                <div className="ob-face parchment gutter-l">{rightOf(leaf.front)}</div>
+                <div className="ob-face parchment gutter-r" style={{ transform: "rotateY(180deg)" }}>{leftOf(leaf.back)}</div>
               </div>
             )}
 
             {/* front board: the cover outside, a bookplate inside */}
             <div ref={coverRef} className="ob-cover" style={{ transform: `${frontZ} rotateY(0deg)` }}>
-              <div className="ob-face"><CoverArt book={b} look={look} /></div>
+              {/* once it is open, the hidden cover must not catch clicks meant for the page on its back */}
+              <div className="ob-face" style={{ pointerEvents: phase === "open" ? "none" : undefined }}><CoverArt book={b} look={look} /></div>
               <div className="ob-face" style={{ background: look.color, transform: "rotateY(180deg)" }}>
-                <div className="parchment gutter-r absolute" style={{ inset: 7, cursor: reading && right > 0 ? "pointer" : undefined }}
-                  onClick={reading && right > 0 ? (e) => { if (!(e.target as HTMLElement).closest("a, button")) flip("back"); } : undefined}>
-                  {left > 0 ? notesPage(left) : leftPage}
+                <div className="parchment gutter-r absolute" style={{ inset: 7, cursor: right > 0 ? "pointer" : undefined }} onClick={onPage(prev)}>
+                  {leftOf(left)}
                 </div>
               </div>
             </div>
@@ -454,29 +409,12 @@ export default function BookOpen({ open, origin, onClose }: { open: OpenBook; or
       {!g.wide && phase === "open" && (
         <MobileReader title={i.title ?? b.tip[0]} info={i} author={author} color={look.color} />
       )}
-      {g.wide && reading && phase === "open" && (
+      {g.wide && reading && right > 0 && phase === "open" && (
         <div className="ob-bar">
-          <button type="button" onClick={toFront} disabled={right === 0}>Contents</button>
-          <button type="button" onClick={() => flip("back")} disabled={right === 0} aria-label="Previous page">‹</button>
-<select
-            className="ob-sel"
-            aria-label="Jump to a page"
-            value={right}
-            disabled={!doc}
-            onChange={(e) => goTo(Number(e.target.value))}
-          >
-            <option value={0}>Title page</option>
-            {doc ? (
-              spreads.map((r) => (
-                <option key={r} value={r}>
-                  {!g.wide || r === 1 ? `Page ${r} / ${doc.pages}` : `Pages ${r - 1}–${Math.min(r, doc.pages)} / ${doc.pages}`}
-                </option>
-              ))
-            ) : (
-              <option value={right}>…</option>
-            )}
-          </select>
-          <button type="button" onClick={() => flip("fwd")} aria-label="Next page">›</button>
+          <button type="button" onClick={() => turnTo(0)}>← Contents</button>
+          <span className="ob-now">{reading.entry.title}</span>
+          <button type="button" onClick={prev} aria-label="Previous page">‹</button>
+          <button type="button" onClick={next} disabled={right >= last} aria-label="Next page">›</button>
         </div>
       )}
       <button ref={closeRef} type="button" onClick={close} aria-label="Close" className="ob-x">✕</button>

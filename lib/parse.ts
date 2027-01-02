@@ -142,6 +142,7 @@ export function parseShelf(folder: string, md: string): [string, Shelf] {
   return [
     meta.title ?? folderTitle(folder),
     {
+      ...(Number(meta.row) > 0 && { row: Number(meta.row) }),
       arabic: meta.ar, plinth: meta.plinth, sec: meta.sec,
       bookend: meta.bookend === "brass" ? "brass" : "wood",
       books: spines, ...(flats.length && { stack: flats }), ...(scrolls.length && { scrolls }),
